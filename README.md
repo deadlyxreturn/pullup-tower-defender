@@ -6,6 +6,8 @@ A hood tower defense game for phones, built with **Phaser 4**. All art was made 
 
 Works in any phone or desktop browser. Progress saves in the browser on that device.
 
+**On your phone:** open the link, then use **Add to Home Screen** (Share menu on iPhone, ⋮ menu on Android). It opens full screen like a real app with the PULL UP icon.
+
 ---
 
 ## How the game plays
@@ -21,19 +23,19 @@ Works in any phone or desktop browser. Progress saves in the browser on that dev
 - About **1,000 blocks**. Blocks 1–6 are hand-made; every block after that is generated, with new roads, and the enemies get tougher as you go.
 - **Six parts of the city**, in rotation:
 
-| Blocks | Area | Look |
-|---|---|---|
-| 1–11 | Westside | Hood streets, graffiti, liquor store, pawn shop |
-| 12–16 | Downtown | Bigger buildings |
-| 17–21 | The Yards | Warehouses, shipping containers |
-| 22–26 | Eastside | Houses, church, barbershop, taco truck |
-| 27–31 | Little Italy | Cobblestone, restaurant, social club, cigar shop, bank |
-| 32–36 | The Projects | Project towers, basketball court, bodega, chicken spot |
+| Blocks | Area | Boss of the area | Look |
+|---|---|---|---|
+| 1–6 | Westside | Savage | Hood streets, graffiti, liquor store, pawn shop |
+| 7–11 | Downtown | Tony | Bigger buildings |
+| 12–16 | The Yards | Marco | Warehouses, shipping containers |
+| 17–21 | Eastside | Big Duke | Houses, church, barbershop, taco truck |
+| 22–26 | Little Italy | Tony | Cobblestone, restaurant, social club, cigar shop, bank |
+| 27–31 | The Projects | Savage | Project towers, basketball court, bodega, chicken spot |
 
 *(After that the six areas repeat, harder each time.)*
 
 - **Stars:** 1–3 stars per win, depending on how much HQ health you keep.
-- **Story dialogue** plays at the start of story blocks until you beat them (through block 36).
+- **Story dialogue** plays at the start of story blocks until you beat them (through block 32).
 
 ## Turrets
 
@@ -108,13 +110,13 @@ The **BACKUP** button sends a lowrider. It pulls up behind the biggest group of 
 | Tagger | 14 | Smoke jams a tower |
 | Ghost | 16 | Goes invisible |
 | Bruiser | 18 | Huge, gets mad and faster when hurt |
-| Getaway Car | 24 | Fast armored sedan |
-| Enforcer | 26 | Charges in bursts |
-| Hitman | 27 | Snipes towers from far away |
-| Consigliere | 28 | Bribes a tower so it stops shooting ("PAID OFF") |
-| Bodyguard | 29 | Big riot shield |
+| Getaway Car | 20 | Fast armored sedan |
+| Enforcer | 22 | Charges in bursts |
+| Hitman | 23 | Snipes towers from far away |
+| Consigliere | 24 | Bribes a tower so it stops shooting ("PAID OFF") |
+| Bodyguard | 25 | Big riot shield |
 
-**Bosses:** Big guy, Van, Tow truck, Big Duke (block 21+), Ice cream truck, Mob Limo (block 29+, drops hitmen).
+**Bosses:** Big guy, Van, Tow truck, Big Duke (block 22+), Ice cream truck, Mob Limo (block 25+, drops hitmen).
 Bosses talk when they roll in. From block 15 on they come back once with a **2nd life**.
 
 ## Story cast
@@ -139,7 +141,8 @@ Bosses talk when they roll in. From block 15 on they come back once with a **2nd
 ```
 index.html            ← the whole game (code + screens)
 assets/               ← UI art (buttons, panels, icons, home screen)
-assets/sprites/       ← game art
+assets/sprites/       ← game art (.webp = what the game loads; .png = full-quality originals)
+manifest.json, icon-*.png ← home-screen app icon + settings
 .nojekyll             ← tells GitHub Pages to serve files as-is
 ```
 

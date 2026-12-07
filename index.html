@@ -4,12 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>PULL UP Tower Defender</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0e0f14">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="PULL UP">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" href="icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Lilita+One&display=swap" rel="stylesheet">
 <style>
 /* VOICE: loud, glossy hood mobile game. IDEA: the phone game itself in a dark housing.
    PICTURE: the game canvas. COLOUR: asphalt dusk, money green, chrome gold. TYPE: Lilita One. LAYOUT: one centered portrait canvas. */
-html,body{margin:0;height:100%;background:#0e0f14;overflow:hidden;touch-action:none}
+html,body{margin:0;height:100%;background:#0e0f14;overflow:hidden;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;overscroll-behavior:none}
 #game{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
 #load{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#ffd34d;font:28px 'Lilita One',system-ui,sans-serif;letter-spacing:1px;text-shadow:0 3px 0 #3a2200}
 #load small{color:#9aa3ad;font-size:15px;margin-top:8px;text-shadow:none}
@@ -159,7 +167,7 @@ const ZONES=[{name:'WESTSIDE',sky:['rgba(255,150,70,.16)','rgba(110,70,150,.1)',
  {name:'EASTSIDE',sky:['rgba(255,110,150,.16)','rgba(150,80,160,.1)','rgba(30,20,60,.2)'],blds:['h_1','h_2','h_4','h_5','h_6','z_church','z_barber','z_taco','g_market']},
  {name:'LITTLE ITALY',sky:['rgba(255,190,110,.18)','rgba(120,60,40,.12)','rgba(30,15,10,.26)'],pal:['#6e5a48','#9a8670','#6f7a3a','#5f6a34'],grass:5,cobble:1,blds:['m_rest','m_club','m_cigar','m_brown','m_bank','m_brown','m_sedan','m_rest','m_club']},
  {name:'THE PROJECTS',sky:['rgba(120,150,200,.18)','rgba(70,80,110,.14)','rgba(15,20,35,.28)'],pal:['#62666c','#8a8e92','#6d7a42','#5c6838'],grass:7,blds:['j_tower','j_court','j_bodega','j_chicken','j_tower','j_bus','j_garden','j_bodega']}];
-const zoneOf=(i,seed)=>seed!=null?Math.floor((seed%6+6)%6):(i<6?0:Math.floor((i-6)/5)%6);
+const zoneOf=(i,seed)=>seed!=null?Math.floor((seed%6+6)%6):(i<6?0:(Math.floor((i-6)/5)%6+1)%6);
 /* story beats: shown once before a level */
 /* cast: [texture, name, tag color, side]  side 0 = your crew (left), 1 = rivals (right) */
 const CAST={og:['p_og','OG','sb_green',0],ricky:['p_ricky','RICKY','sb_green',0],keisha:['p_keisha','KEISHA','sb_green',0],
@@ -180,15 +188,15 @@ const STORY={
  15:[['marco','You took the Yards? Big Duke is gonna hear about this.'],['og','Good. Let him come.']],
  16:[['duke','Eastside is MINE. Been mine since before you was born.'],['og','Duke. Me and him go way back. That\'s why I know he don\'t stop.'],['duke','Pops, you shoulda stayed retired.']],
  18:[['duke','Meet my bruisers. Hit \'em and they just get madder.'],['keisha','Then hit \'em harder. Use the AIRSTRIKE.']],
- 20:[['savage','I\'m back. Duke gave me his whole crew this time.'],['ricky','You still talkin\'? I thought we handled you.']],
- 21:[['duke','No more middlemen. I\'m pulling up myself.'],['og','Duke bleeds like everybody else. Focus him.'],['duke','We\'ll see who\'s bleeding.']],
- 26:[['tony','Welcome to Little Italy. My family been here a hundred years.'],['tony','My hitmen shoot towers, not people. Cheaper that way.'],['keisha','Keep Repair Kits ready. This gets expensive.']],
- 28:[['tony','My consigliere has a gift. Every tower has a price.'],['ricky','They paying off OUR towers now? That\'s cold.']],
- 29:[['tony','Enough. Bring out the limo.'],['og','Bulletproof everything. Hit it with everything we got.']],
- 31:[['keisha','The Projects. This where I grew up.'],['savage','And this where you get sent back to, little girl.'],['keisha','Watch your mouth. I\'m running this block now.']],
- 33:[['savage','Every rooftop got my people on it.'],['ricky','Then we build higher.']],
- 35:[['og','Westside, Downtown, the Yards, Eastside, Little Italy, the Projects. All ours.'],['og','Now we hold it. Every block, every day.']],
- 36:[['og','We run the whole map now. But every block got somebody who wants it back.'],['keisha','Then we stay ready. Every block, every day.']]};
+ 19:[['savage','I\'m back. Duke gave me his whole crew this time.'],['ricky','You still talkin\'? I thought we handled you.']],
+ 20:[['duke','No more middlemen. I\'m pulling up myself.'],['og','Duke bleeds like everybody else. Focus him.'],['duke','We\'ll see who\'s bleeding.']],
+ 21:[['tony','Welcome to Little Italy. My family been here a hundred years.'],['tony','My hitmen shoot towers, not people. Cheaper that way.'],['keisha','Keep Repair Kits ready. This gets expensive.']],
+ 23:[['tony','My consigliere has a gift. Every tower has a price.'],['ricky','They paying off OUR towers now? That\'s cold.']],
+ 24:[['tony','Enough. Bring out the limo.'],['og','Bulletproof everything. Hit it with everything we got.']],
+ 26:[['keisha','The Projects. This where I grew up.'],['savage','And this where you get sent back to, little girl.'],['keisha','Watch your mouth. I\'m running this block now.']],
+ 28:[['savage','Every rooftop got my people on it.'],['ricky','Then we build higher.']],
+ 30:[['og','Westside, Downtown, the Yards, Eastside, Little Italy, the Projects. All ours.'],['og','Now we hold it. Every block, every day.']],
+ 31:[['og','We run the whole map now. But every block got somebody who wants it back.'],['keisha','Then we stay ready. Every block, every day.']]};
 const TAUNTS=[['savage','Still standing? Not for long.'],['tony','Everybody has a price. What\'s yours?'],['marco','You can\'t hold every block forever.'],['duke','I got more cars than you got towers.'],['purp','Every block you take, we take two.'],['savage','Tonight we run it back.'],['tony','My accountant says you\'re costing me money. That\'s a problem.'],['duke','The Eastside never forgets.']];
 /* ===== LEVELS: 6 hand-made blocks, then endless generated ones ===== */
 const MAXLV=999;
@@ -207,9 +215,9 @@ function genPath(R){const side=R()<.6?'top':R()<.5?'left':'right';const rows=2+M
  let cx=side==='top'?x:x;for(let i=0;i<rows;i++){const nx=i===0&&side!=='top'?(side==='left'?300+R()*150:90+R()*150):pickX(cx);pts.push([Math.round(nx),ys[i]]);if(i<rows-1)pts.push([Math.round(nx),ys[i+1]]);cx=nx}
  return pts}
 function getLevel(i,seed){if(seed==null&&i<HAND.length)return{...HAND[i],zone:0,seed:11+i*13};const R=rng(seed??(1000+i*7919));
- const unlock={skater:5,medic:6,molly:7,shield:8,hype:10,drone:11,bus:12,wrench:13,tagger:14,kart:9,ghost:16,bruiser:18,sedan:24,enforcer:26,hitman:27,consig:28,guard:29};const all=Object.keys(EN).filter(k=>!EN[k].boss&&(seed!=null||!unlock[k]||i>=unlock[k]));const roster=[];
+ const unlock={skater:5,medic:6,molly:7,shield:8,hype:10,drone:11,bus:12,wrench:13,tagger:14,kart:9,ghost:16,bruiser:18,sedan:19,enforcer:21,hitman:22,consig:23,guard:24};const all=Object.keys(EN).filter(k=>!EN[k].boss&&(seed!=null||!unlock[k]||i>=unlock[k]));const roster=[];
  const fresh=Object.keys(unlock).filter(k=>unlock[k]===i);fresh.forEach(k=>roster.push(k));const n=Math.min(all.length,4+Math.floor(R()*3)+(i>20?1:0));while(roster.length<n){const k=all[Math.floor(R()*all.length)];if(!roster.includes(k))roster.push(k)}
- const bosses=['boss','van','tow'].concat(i>=21||seed!=null?['bigboss','icetruck']:[]).concat(i>=29||seed!=null?['limo']:[]);return{name:NA[Math.floor(R()*NA.length)]+' '+NB[Math.floor(R()*NB.length)],waves:Math.min(25,10+Math.floor(i/4)),pts:genPath(R),roster,bossT:[bosses[Math.floor(R()*bosses.length)],bosses[Math.floor(R()*bosses.length)]],zone:zoneOf(i,seed),seed:Math.floor(R()*1e9)}}
+ const bosses=['boss','van','tow'].concat(i>=21||seed!=null?['bigboss','icetruck']:[]).concat(i>=24||seed!=null?['limo']:[]);return{name:NA[Math.floor(R()*NA.length)]+' '+NB[Math.floor(R()*NB.length)],waves:Math.min(25,10+Math.floor(i/4)),pts:genPath(R),roster,bossT:[bosses[Math.floor(R()*bosses.length)],bosses[Math.floor(R()*bosses.length)]],zone:zoneOf(i,seed),seed:Math.floor(R()*1e9)}}
 const GANG={
  hp:{name:'BLOCK HP',desc:'+10% HQ health',icon:'ic_heart'},
  start:{name:'STARTING CASH',desc:'+$60 at the start',icon:'ic_cash'},
@@ -349,7 +357,7 @@ function navBar(s,active){const g=s.add.graphics();g.fillStyle(0x0b0d14,.92);g.f
 const SPRITES=['hr_og','hr_ricky','hr_keisha','hb_og','hb_ricky','hb_keisha','m_rest','m_club','m_cigar','m_brown','m_bank','m_sedan','j_tower','j_court','j_bodega','j_chicken','j_bus','j_garden','e_hitman','e_enforcer','e_consig','e_guard','v_limo','v_sedan','t_sniper2','t_sniper3','t_minigun2','t_minigun3','v_car2','v_car3','el_fire','el_poison','el_ice','el_shock','el_bfire','el_bpoison','el_bice','el_bshock','el_xfire','el_xpoison','el_xice','el_xshock','r_chest1','r_chest1o','r_chest2','r_chest2o','r_chest3','r_chest3o','r_clip','r_trophy','r_gems','p_ricky','p_keisha','p_tony','p_savage','p_duke','p_marco','p_purp','e_molly','e_wrench','e_skater','e_bruiser','x_bottle','x_fire','pu_air','pu_spike','pu_cash','pu_shield','pu_wrench','pu_molly','e_medic','e_shield','e_hype','e_ghost','e_tagger','e_bigboss','v_drone','v_bus','v_icetruck','v_kart','z_warehouse','z_containers','z_gas','z_taco','z_barber','z_church','p_og','p_rival','g_apt','g_market','g_boarded','g_wash','g_tires','g_tenement','q_burned','q_dumpster','q_pole','q_fence','q_barrel','q_phone','q_mattress','q_wall','q_tires','q_cart','d_tag1','d_tag2','d_tag3','d_tag4','d_tag5','d_pothole','d_oil','d_crack','d_litter','d_glass','d_arrow','d_manhole','h_1','h_2','h_3','h_4','h_5','h_6','n_fence','n_tree','n_bush','n_mailbox','n_wall','n_flowers','n_couch','n_bike','e_runner','e_thug','e_shotgun','e_boss','e_bat','e_dog','v_purple','v_green','v_van','v_bmx','v_moto','v_tow','t_watch','t_minigun','t_sniper','t_barrier','t_sandbag','b_liquor','b_pawn','b_auto','b_brick','p_hq','p_palm','p_dumpster','p_hydrant','p_lamp','p_trash','p_cart'];
 const UI=['nav_play','nav_turrets','nav_gang','nav_turf','nav_shop','btn_pullup','card_lookout','card_tower','card_turret','card_car','card_barrier','card_lookout_c','card_tower_c','card_turret_c','card_car_c','card_barrier_c','btn_pause','btn_2x'];
 class Boot extends Phaser.Scene{constructor(){super('Boot')}
- preload(){this.load.image('homebg','assets/home.jpg');this.load.image('resbar','assets/resbar.png');['ic_lock','ic_star','ic_star0','ic_coin','ic_coin0','sb_green','sb_gold','sb_red','sb_gray','sb_navy','wb_gold','wb_red','frame_panel','tile'].forEach(k=>this.load.image(k,'assets/'+k+'.png'));['ui_green','ui_navy','ui_gray','ui_back'].forEach(k=>this.load.image(k,'assets/'+k+'.png'));['ic_cash','ic_gem','ic_bolt','ic_heart'].forEach(k=>this.load.image(k,'assets/'+k+'.png'));this.load.image('hud_hp','assets/hud_hp.png');this.load.image('hud_cash','assets/hud_cash.png');UI.forEach(k=>this.load.image(k,'assets/'+k+'.png'));SPRITES.forEach(k=>this.load.image(k,'assets/sprites/'+k+'.png'));
+ preload(){this.load.image('homebg','assets/home.jpg');this.load.image('resbar','assets/resbar.webp');['ic_lock','ic_star','ic_star0','ic_coin','ic_coin0','sb_green','sb_gold','sb_red','sb_gray','sb_navy','wb_gold','wb_red','frame_panel','tile'].forEach(k=>this.load.image(k,'assets/'+k+'.webp'));['ui_green','ui_navy','ui_gray','ui_back'].forEach(k=>this.load.image(k,'assets/'+k+'.webp'));['ic_cash','ic_gem','ic_bolt','ic_heart'].forEach(k=>this.load.image(k,'assets/'+k+'.webp'));this.load.image('hud_hp','assets/hud_hp.webp');this.load.image('hud_cash','assets/hud_cash.webp');UI.forEach(k=>this.load.image(k,'assets/'+k+'.webp'));SPRITES.forEach(k=>this.load.image(k,'assets/sprites/'+k+'.webp'));
   this.load.on('progress',p=>{const e=document.getElementById('lp');if(e)e.textContent='loading the block… '+Math.round(p*100)+'%'});
   this.load.on('loaderror',f=>{this.missing=(this.missing||[]);this.missing.push(f.key)})}
  create(){(this.missing||[]).forEach(k=>placeholder(this,k));makeProcTextures(this);['ic_lock','ic_star','ic_star0','ic_coin','ic_coin0'].forEach(k=>{if(!(this.missing||[]).includes(k))this.textures.get(k).source[0].resolution=2});
@@ -493,7 +501,7 @@ class Game extends Phaser.Scene{constructor(){super('Game')}
   this.input.on('pointerup',()=>{const d=this.drag;this.drag=null;if(!d)return;if(!d.moved){if(d.was)this.pickCard(d.t);return}this.ghost&&this.ghost.destroy();this.ghost=null;this.ghostR&&this.ghostR.clear();
    if(d.spot&&this.cash>=TW[d.t].cost&&!this.over){this.cash-=TW[d.t].cost;this.build(d.spot,d.t);sfx('up');this.refreshHUD();this.info.setText('Built '+TW[d.t].name)}else if(d.spot){toast(this,'Need $'+TW[d.t].cost)}});
   const ip=T(this,W/2,H/2-40,(this.seed!=null?'RANDOM BLOCK':'LEVEL '+(this.L+1))+'\n'+L.name+'\n'+ZONES[L.zone||0].name,30,'#ffd34d').setDepth(8500);
-  if(this.seed==null&&(!S.told.includes(this.L)||!S.stars[this.L])){const lines=STORY[this.L]||(this.L>36&&this.L%5===0?[TAUNTS[(this.L/5|0)%TAUNTS.length]]:null);if(lines){if(!S.told.includes(this.L))S.told.push(this.L);save();this.time.delayedCall(700,()=>this.dialogue(lines.slice()))}}this.tweens.add({targets:ip,alpha:0,y:H/2-90,delay:1200,duration:500,onComplete:()=>ip.destroy()});
+  if(this.seed==null&&(!S.told.includes(this.L)||!S.stars[this.L])){const lines=STORY[this.L]||(this.L>31&&this.L%5===0?[TAUNTS[(this.L/5|0)%TAUNTS.length]]:null);if(lines){if(!S.told.includes(this.L))S.told.push(this.L);save();this.time.delayedCall(700,()=>this.dialogue(lines.slice()))}}this.tweens.add({targets:ip,alpha:0,y:H/2-90,delay:1200,duration:500,onComplete:()=>ip.destroy()});
  }
  drawMap(L){const key='map_'+L.seed;const P=this.P,R=rng(L.seed+5);
   addTex(this,key,W,H,(x)=>{const Z=ZONES[L.zone||0];const pal=Z.pal?[Z.pal[0],Z.pal[0],Z.pal[2],Z.pal[3]]:[['#776c58','#837a62','#8a8f52','#6e7a40'],['#6f6656','#7d7462','#86884e','#68733f'],['#7a6e5a','#867b66','#8f914f','#717c3f']][L.seed%3];const slab=Z.pal?Z.pal[1]:'#8c867a';

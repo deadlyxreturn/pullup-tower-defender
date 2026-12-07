@@ -1,6 +1,9 @@
 # Change log
 
 ## Dec 7, 2026
+- **Loads much faster on phones:** art is now WebP (about 27 MB → 6 MB).
+- **Add to Home Screen** support: full-screen app with its own icon.
+- City areas now match the story (Tony's Downtown starts at block 7, Little Italy at 22, The Projects at 27).
 - **CREW heroes:** OG, Ricky and Keisha join fights, each with a special ability. Level up to 10.
 - **ELITE turret levels:** permanent upgrades now go to 10 (+12% damage per elite level).
 - **Tougher enemies:** health climbs faster each wave and each block.
