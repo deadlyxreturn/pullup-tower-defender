@@ -1,0 +1,20 @@
+# Change log
+
+## Dec 7, 2026
+- **CREW heroes:** OG, Ricky and Keisha join fights, each with a special ability. Level up to 10.
+- **ELITE turret levels:** permanent upgrades now go to 10 (+12% damage per elite level).
+- **Tougher enemies:** health climbs faster each wave and each block.
+- **Backup:** now a drive-by that pulls up behind the enemy group, stops, shoots and peels off. Limited uses (buy more in the Shop).
+- Slimmer pop-ups and buttons, smaller dialogue box and tap button.
+- Long-range sniper (Lookout).
+- Moved to GitHub Pages.
+
+## Dec 6, 2026
+- **Little Italy** and **The Projects** areas, plus mafia enemies (Hitman, Enforcer, Consigliere, Bodyguard, Getaway Car, Mob Limo boss).
+- **Upgrade looks + element styles** (Fire, Ice, Poison, Shock) at turret level 3.
+- **Boss callouts and a 2nd life** for late-game bosses.
+- **Story cast:** OG, Ricky, Keisha vs Lil Purp, Savage, Tony, Marco, Big Duke.
+- **Loot chests**, **Daily Jobs**, **kill streaks**, **cash bags**, Replay Story / Reset Game.
+- **Unlocks by blocks beaten** for turrets, power-ups and styles.
+- Tower health + Fire Starters, Wrench, Skater, Bruiser; power-ups; bigger scrollable Shop.
+- 3D reward bars on the win screen.
