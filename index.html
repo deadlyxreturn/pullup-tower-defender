@@ -50,16 +50,19 @@ const dayNum=()=>Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/864e
 const LOGIN=[['ic_cash','$300',()=>{S.cash+=300}],['ic_gem','5 GEMS',()=>{S.gems+=5}],['pu_air','2 POWER-UPS',()=>{const op=PU.filter(p=>puOpen(p[0]));const p=op.length?op[Math.floor(Math.random()*op.length)]:PU[0];S.pu[p[0]]=(S.pu[p[0]]||0)+2}],
  ['ic_cash','$800',()=>{S.cash+=800}],['ic_gem','10 GEMS',()=>{S.gems+=10}],['v_green','2 BACKUP',()=>{S.bk=(S.bk||0)+2;S.energy+=10}],['r_chest3','GOLD CHEST',null]];
 function loginState(){if(!S.login)S.login={d:0,streak:0,got:true};const n=dayNum();if(S.login.d!==n){S.login.streak=S.login.d===n-1?S.login.streak%7+1:1;S.login.d=n;S.login.got=false;save()}return S.login}
-function loginPop(s,done){const L=loginState();const m=s.add.container(W/2,H/2).setDepth(9900);m.add(s.add.rectangle(0,0,W,H,0,.7).setInteractive());m.add(pnl(s,470,560));
- const ci=s.add.image(-150,-226,'dw_cal');ci.setScale(60/ci.height);m.add(ci);m.add(T(s,20,-236,'DAILY REWARDS',28,'#ffd34d'));m.add(T(s,20,-206,'Log in every day. Day 7 = GOLD CHEST',12,'#cfd6e0'));
- LOGIN.forEach(([ic,lab],i)=>{const big=i===6,x=big?0:(i%3-1)*130,y=big?150:-120+Math.floor(i/3)*120,day=i+1,cur=day===L.streak,done=day<L.streak||(cur&&L.got);
-  const tl=s.add.image(x,y,'tile');tl.setScale((big?380:116)/tl.width,(big?96:104)/tl.height);if(!cur&&!done)tl.setAlpha(.75);m.add(tl);
-  const im=s.add.image(big?-120:x,big?y:y-8,ic);im.setScale(Math.min((big?80:52)/im.width,(big?70:46)/im.height));m.add(im);
-  m.add(T(s,big?20:x,big?y-16:y-44,'DAY '+day,big?18:12,cur?'#ffd34d':'#ffffff'));m.add(T(s,big?20:x,big?y+14:y+32,lab,big?18:12,'#e8edf3'));
-  if(done){const ck=T(s,big?150:x+38,big?y:y-38,'✓',big?34:24,'#7dff8f');m.add(ck)}
-  if(cur&&!L.got){const g=s.add.graphics();g.lineStyle(4,0xffd34d,1);g.strokeRoundedRect(x-(big?192:60),y-(big?50:54),big?384:120,big?100:108,14);m.add(g);s.tweens.add({targets:g,alpha:.3,duration:500,yoyo:true,repeat:-1})}});
- const can=!L.got;m.add(button(s,0,234,200,54,can?'green':'gray',can?'CLAIM DAY '+L.streak:'COME BACK TOMORROW',()=>{if(!can){m.destroy();done&&done();return}L.got=true;const r=LOGIN[L.streak-1];sfx('coin');m.destroy();if(r[2]){r[2]();save();toast(s,'+'+r[1]);done&&done()}else{S.gems+=25;save();chestPop(s,2,Math.max(5,beat()),done)}},can?18:13));
- m.add(button(s,196,-246,44,40,'red','X',()=>{m.destroy();done&&done()},16));m.setScale(.7);s.tweens.add({targets:m,scale:1,duration:260,ease:'Back.out'})}
+function rcard(s,x,y,w,h,on,dim){const g=s.add.graphics();g.fillStyle(0x000000,.35);g.fillRoundedRect(x-w/2,y-h/2+3,w,h,12);g.fillStyle(dim?0x241a3c:0x34235a,1);g.fillRoundedRect(x-w/2,y-h/2,w,h,12);g.fillStyle(0xffffff,.06);g.fillRoundedRect(x-w/2+4,y-h/2+4,w-8,h*.38,9);g.lineStyle(on?3:2,on?0xffd34d:0xb8892c,1);g.strokeRoundedRect(x-w/2,y-h/2,w,h,12);return g}
+function loginPop(s,done){const L=loginState();const m=s.add.container(W/2,H/2).setDepth(9900);m.add(s.add.rectangle(0,0,W*2,H*2,0,.7).setInteractive());m.add(pnlS(s,420,500));
+ const close=()=>{m.destroy();done&&done()};
+ const ci=s.add.image(-150,-206,'dw_cal');ci.setScale(40/ci.height);m.add(ci);m.add(T(s,8,-212,'DAILY REWARDS',24,'#ffd34d'));m.add(T(s,8,-188,'Log in every day · Day 7 = Gold Chest',11,'#cfd6e0'));
+ m.add(button(s,172,-210,34,30,'red','X',close,14));
+ LOGIN.forEach(([ic,lab],i)=>{const day=i+1,cur=day===L.streak,done=day<L.streak||(cur&&L.got);
+  if(i<6){const x=(i%3-1)*122,y=-112+Math.floor(i/3)*112;const g=rcard(s,x,y,110,100,cur&&!L.got,done);m.add(g);
+   m.add(T(s,x,y-34,'DAY '+day,11,cur?'#ffd34d':'#ffffff'));const im=s.add.image(x,y-2,ic);im.setScale(Math.min(40/im.width,34/im.height));if(done)im.setAlpha(.55);m.add(im);m.add(T(s,x,y+32,lab,10,'#e8edf3'));
+   if(done)m.add(T(s,x+38,y-34,'✓',16,'#7dff8f'));if(cur&&!L.got)s.tweens.add({targets:g,alpha:.55,duration:550,yoyo:true,repeat:-1})}
+  else{const y=118;const g=rcard(s,0,y,354,78,cur&&!L.got,done);m.add(g);const im=s.add.image(-120,y,ic);im.setScale(Math.min(64/im.width,56/im.height));m.add(im);
+   m.add(T(s,24,y-14,'DAY 7',16,cur?'#ffd34d':'#ffffff'));m.add(T(s,24,y+12,'GOLD CHEST + 25 GEMS',12,'#e8edf3'));if(done)m.add(T(s,150,y-22,'✓',18,'#7dff8f'));if(cur&&!L.got)s.tweens.add({targets:g,alpha:.55,duration:550,yoyo:true,repeat:-1})}});
+ const can=!L.got;m.add(button(s,0,200,190,40,can?'green':'gray',can?'CLAIM DAY '+L.streak:'COME BACK TOMORROW',()=>{if(!can){close();return}L.got=true;const r=LOGIN[L.streak-1];sfx('coin');m.destroy();if(r[2]){r[2]();save();toast(s,'+'+r[1]);done&&done()}else{S.gems+=25;save();chestPop(s,2,Math.max(5,beat()),done)}},can?15:12));
+ m.setScale(.8);s.tweens.add({targets:m,scale:1,duration:220,ease:'Back.out'})}
 /* daily spin wheel */
 const WHEEL=[['ic_cash','$250',8,()=>{S.cash+=250}],['ic_gem','3',7,()=>{S.gems+=3}],['pu_air','AIR',6,()=>{S.pu.air=(S.pu.air||0)+1}],['ic_cash','$600',5,()=>{S.cash+=600}],
  ['ic_gem','8',4,()=>{S.gems+=8}],['ic_bolt','10',6,()=>{S.energy+=10}],['v_green','BK',4,()=>{S.bk=(S.bk||0)+1}],['r_gems','30',1,()=>{S.gems+=30}]];
@@ -68,13 +71,13 @@ function spinPop(s,done){if(!S.spin)S.spin={d:0};const m=s.add.container(W/2,H/2
  WHEEL.forEach(([ic,lab],i)=>{const a=(i+.5)/8*Math.PI*2-Math.PI/2,x=Math.cos(a)*R0,y=Math.sin(a)*R0;const it=s.add.container(x,y);it.rotation=a+Math.PI/2;const im=s.add.image(0,-6,ic);im.setScale(Math.min(40/im.width,36/im.height));it.add([im,T(s,0,22,lab,14,'#fff')]);wc.add(it)});
  const pt=s.add.image(0,-40-205,'dw_ptr').setOrigin(.5,.25);pt.setScale(54/pt.width);m.add(pt);
  const free=S.spin.d!==dayNum();let busy=false;const lab=free?'SPIN FREE':'SPIN · 10 GEMS';
- const btn=button(s,0,250,220,60,free?'green':'blue',lab,()=>{if(busy)return;if(S.spin.d===dayNum()){if(S.gems<10)return toast(s,'Need 10 gems');S.gems-=10}S.spin.d=dayNum();save();busy=true;
+ const btn=button(s,0,238,200,40,free?'green':'blue',lab,()=>{if(busy)return;if(S.spin.d===dayNum()){if(S.gems<10)return toast(s,'Need 10 gems');S.gems-=10}S.spin.d=dayNum();save();busy=true;
   const tot=WHEEL.reduce((a,w)=>a+w[2],0);let r=Math.random()*tot,k=0;for(;k<WHEEL.length;k++){r-=WHEEL[k][2];if(r<0)break}k=Math.min(k,7);
   const target=-((k+.5)/8)*Math.PI*2+Math.PI*2*(5+Math.floor(Math.random()*2));wc.rotation=wc.rotation%(Math.PI*2);sfx('up');
   s.tweens.add({targets:wc,rotation:target,duration:3600,ease:'Cubic.out',onUpdate:()=>{pt.angle=Math.sin(wc.rotation*8)*8},onComplete:()=>{pt.angle=0;WHEEL[k][3]();save();sfx('coin');const w=WHEEL[k];
    const big=T(s,0,-40,'+'+(w[1].startsWith('$')?w[1]:w[1]+(w[0]==='ic_gem'||w[0]==='r_gems'?' GEMS':w[0]==='ic_bolt'?' ENERGY':w[0]==='pu_air'?'STRIKE':' BACKUP')),40,'#7dff8f').setDepth(9950);m.add(big);big.setScale(.3);s.tweens.add({targets:big,scale:1,duration:300,ease:'Back.out'});
-   s.cameras.main.flash(200,255,240,200);busy=false;btn.t.setText('SPIN · 10 GEMS')}})},20);m.add(btn);
- m.add(button(s,0,318,140,44,'red','CLOSE',()=>{if(busy)return;m.destroy();done&&done()},16));m.setScale(.7);s.tweens.add({targets:m,scale:1,duration:260,ease:'Back.out'})}
+   s.cameras.main.flash(200,255,240,200);busy=false;btn.t.setText('SPIN · 10 GEMS')}})},15);m.add(btn);
+ m.add(button(s,0,290,120,36,'red','CLOSE',()=>{if(busy)return;m.destroy();done&&done()},13));m.setScale(.7);s.tweens.add({targets:m,scale:1,duration:260,ease:'Back.out'})}
 
 /* ---------- data ---------- */
 const TW={

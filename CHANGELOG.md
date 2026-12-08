@@ -1,6 +1,7 @@
 # Change log
 
 ## Dec 8, 2026 (night)
+- Daily Rewards and Daily Spin pop-ups cleaned up: slimmer frame, aligned cards, X inside the box, smaller buttons.
 - **Daily Rewards:** 7-day login streak with a gold chest on day 7.
 - **Daily Spin** prize wheel: one free spin a day.
 - **Settings menu** (gear): sound, vibration, damage numbers, start at 2x, replay story, reset.
