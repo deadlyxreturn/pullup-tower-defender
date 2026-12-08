@@ -1,5 +1,10 @@
 # Change log
 
+## Dec 7, 2026 (night)
+- **Boss Rush:** a daily 10-wave boss gauntlet (trophy on Home, unlocks at 10 blocks). It saves your best wave and pays +40 gems on your first clear each day.
+- **New upgrade looks:** the Watchtower gets its own shooters (white durag → black tactical), the towers under the Watchtower and Minigun go wood → steel → black steel, and the Barrier goes spiked metal → concrete with razor wire.
+- **Smoother on phones:** fewer floating texts and smoke puffs at once during big fights.
+
 ## Dec 7, 2026
 - **Loads much faster on phones:** art is now WebP (about 27 MB → 6 MB).
 - **Add to Home Screen** support: full-screen app with its own icon.

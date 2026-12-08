@@ -47,7 +47,7 @@ Works in any phone or desktop browser. Progress saves in the browser on that dev
 | Minigun | Beat 3 blocks | Fast fire, great against bikes, drones and shields |
 | Lowrider | Beat 5 blocks | Splash damage |
 
-**In a fight:** each turret goes to level 3, and its look changes each level (green → white → black/gold).
+**In a fight:** each turret goes to level 3, and its look changes each level. Shooters go green → white → black/gold, the Watchtower and Minigun towers go wood → steel-plated → black steel, and the Barrier goes sawhorse → spiked metal → concrete with razor wire.
 At level 3 you **pick a style**:
 
 | Style | Unlocks | Effect |
@@ -123,6 +123,13 @@ Bosses talk when they roll in. From block 15 on they come back once with a **2nd
 
 - **Your crew:** OG, Ricky, Keisha.
 - **Rivals:** Lil Purp, Savage (Westside), Tony (Downtown and Little Italy), Marco (The Yards), Big Duke (Eastside).
+
+## Boss Rush (daily)
+
+Unlocks after 10 blocks. Tap the **trophy on the Home screen** (costs 10 energy).
+- 10 waves, and every wave has a boss. The Mob Limo shows up in the last wave.
+- The map changes every day.
+- First clear each day: **+40 gems and +$1,500**. Your best wave is saved and shown on Home.
 
 ## Rewards and extras
 
