@@ -31,6 +31,7 @@ Works in any phone or desktop browser. Progress saves in the browser on that dev
 | 17–21 | Eastside | Big Duke | Houses, church, barbershop, taco truck |
 | 22–26 | Little Italy | Tony | Cobblestone, restaurant, social club, cigar shop, bank |
 | 27–31 | The Projects | Savage | Project towers, basketball court, bodega, chicken spot |
+| 37–41 | Boardwalk | Savage | Sand, lifeguard tower, taco stand, skate park, muscle beach gym, surf shop |
 | 32–36 | Chop Shop | Marco | Junkyard, chop shop garage, crushed car stacks, tire shop, car crusher, paint booth |
 
 *(After that the six areas repeat, harder each time.)*
@@ -129,6 +130,12 @@ Bosses talk when they roll in. From block 15 on they come back once with a **2nd
 
 - **Your crew:** OG, Ricky, Keisha.
 - **Rivals:** Lil Purp, Savage (Westside), Tony (Downtown and Little Italy), Marco (The Yards), Big Duke (Eastside).
+
+## Daily stuff on the Home screen
+
+- **Daily Rewards** (calendar): a 7-day login streak that pops up once a day. Day 1 $300, Day 2 5 gems, Day 3 2 power-ups, Day 4 $800, Day 5 10 gems, Day 6 2 backups + 10 energy, Day 7 a gold chest + 25 gems. Miss a day and it starts over.
+- **Daily Spin** (wheel): one free spin a day, extra spins for 10 gems. Prizes: cash, gems, an airstrike, energy, a backup, or a 30-gem jackpot.
+- **Settings** (gear, top right): sound, vibration, damage numbers, start at 2x speed, replay story, reset game.
 
 ## Boss Rush (daily)
 

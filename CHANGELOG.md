@@ -1,5 +1,11 @@
 # Change log
 
+## Dec 8, 2026 (night)
+- **Daily Rewards:** 7-day login streak with a gold chest on day 7.
+- **Daily Spin** prize wheel: one free spin a day.
+- **Settings menu** (gear): sound, vibration, damage numbers, start at 2x, replay story, reset.
+- **New area, Boardwalk** (blocks 37–41) with Savage story lines.
+
 ## Dec 8, 2026
 - **New area: Chop Shop** (blocks 32–36): junkyard, chop shop garage, crushed car stacks, tire shop, car crusher, paint booth. Marco runs it.
 - **6 new enemies:** Chain Gang, Trash Lid, Rocket Man (shoots rockets at towers), Courier, Hopper (lowrider that hops over slows), and the **Monster Truck** boss (stomps nearby towers).
