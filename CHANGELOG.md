@@ -1,5 +1,9 @@
 # Change log
 
+## Dec 8, 2026
+- **New area: Chop Shop** (blocks 32–36): junkyard, chop shop garage, crushed car stacks, tire shop, car crusher, paint booth. Marco runs it.
+- **6 new enemies:** Chain Gang, Trash Lid, Rocket Man (shoots rockets at towers), Courier, Hopper (lowrider that hops over slows), and the **Monster Truck** boss (stomps nearby towers).
+
 ## Dec 7, 2026 (late)
 - Win screen reward bars redone: sharp gold/pink rims, solid dark middle, bright numbers (no more faded bottoms).
 - Cash bags now fly to your cash on their own (you can still tap them).

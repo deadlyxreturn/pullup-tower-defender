@@ -31,6 +31,7 @@ Works in any phone or desktop browser. Progress saves in the browser on that dev
 | 17–21 | Eastside | Big Duke | Houses, church, barbershop, taco truck |
 | 22–26 | Little Italy | Tony | Cobblestone, restaurant, social club, cigar shop, bank |
 | 27–31 | The Projects | Savage | Project towers, basketball court, bodega, chicken spot |
+| 32–36 | Chop Shop | Marco | Junkyard, chop shop garage, crushed car stacks, tire shop, car crusher, paint booth |
 
 *(After that the six areas repeat, harder each time.)*
 
@@ -115,8 +116,13 @@ The **BACKUP** button sends a lowrider. It pulls up behind the biggest group of 
 | Hitman | 23 | Snipes towers from far away |
 | Consigliere | 24 | Bribes a tower so it stops shooting ("PAID OFF") |
 | Bodyguard | 25 | Big riot shield |
+| Chain Gang | 31 | Big and tough, slows only work half as well |
+| Trash Lid | 32 | Trash-can lid shield |
+| Rocket Man | 33 | Fires firework rockets at your towers |
+| Courier | 34 | Super fast skater, dodges shots |
+| Hopper | 35 | Lowrider on hydraulics, hops over slows |
 
-**Bosses:** Big guy, Van, Tow truck, Big Duke (block 22+), Ice cream truck, Mob Limo (block 25+, drops hitmen).
+**Bosses:** Big guy, Van, Tow truck, Big Duke (block 22+), Ice cream truck, Mob Limo (block 25+, drops hitmen), Monster Truck (block 36+, stomps towers near the road).
 Bosses talk when they roll in. From block 15 on they come back once with a **2nd life**.
 
 ## Story cast
