@@ -136,7 +136,7 @@ Unlocks after 10 blocks. Tap the **trophy on the Home screen** (costs 10 energy)
 - **Chests after every win:** a wooden, steel or gold chest, by stars. Tap to open: cash, gems, power-ups, sometimes energy or backup.
 - **Daily Jobs** (clipboard on Home): 3 new jobs every day that pay gems.
 - **Kill streaks:** TRIPLE, RAMPAGE, UNSTOPPABLE and MENACE, each with bonus cash.
-- **Cash bags** drop next to the road during waves. Tap them fast.
+- **Cash bags** drop next to the road during waves and fly to your cash on their own.
 - **Energy:** each block costs 5. Energy refills over time and can stack past 30 with packs, daily drops and wins.
 - **Shop:** power-up packs, Power Crate, Backup, energy, cash, daily drop. *(Prototype: no real money.)*
 - **MENU (Home):** Replay Story, Reset Game. The pause menu also has Replay Story.

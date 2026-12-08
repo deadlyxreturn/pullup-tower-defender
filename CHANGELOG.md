@@ -1,5 +1,10 @@
 # Change log
 
+## Dec 7, 2026 (late)
+- Win screen reward bars redone: sharp gold/pink rims, solid dark middle, bright numbers (no more faded bottoms).
+- Cash bags now fly to your cash on their own (you can still tap them).
+- The tower menu closes after you upgrade.
+
 ## Dec 7, 2026 (night)
 - **Boss Rush:** a daily 10-wave boss gauntlet (trophy on Home, unlocks at 10 blocks). It saves your best wave and pays +40 gems on your first clear each day.
 - **New upgrade looks:** the Watchtower gets its own shooters (white durag → black tactical), the towers under the Watchtower and Minigun go wood → steel → black steel, and the Barrier goes spiked metal → concrete with razor wire.
