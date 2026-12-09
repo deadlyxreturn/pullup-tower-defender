@@ -1,5 +1,12 @@
 # Change log
 
+## Dec 9, 2026 · v1.9 · Street talk
+- **Story scenes on 14 more blocks** that were silent before (levels 10, 13, 15, 18, 23, 26, 28, 30, 33, 34, 35, 38, 39, 40).
+- **Every endless block (43+) gets its own scene:** the rival who runs that area talks trash and one of your crew answers back. Lines are mixed from a big pool, so blocks don't repeat the same talk.
+- **Live chatter during fights:** quick pop-up lines from your crew and the rivals when a wave starts, on the last wave, on kill streaks, when you call a wave early, when a tower gets wrecked, when the HQ gets hit or is almost down, and when a boss goes down. Spaced out so it never spams.
+- New boss entrance lines for Brutus and Savage.
+- REPLAY STORY in the pause menu now works on every block, random blocks included.
+
 ## Dec 9, 2026 · v1.8 · Real theme song
 - **New music:** "Pull Up Theme", a 90s boom bap instrumental (about 4 minutes) replaces the old built-in beat. It starts right on the beat as soon as the game opens (on your first tap if the phone blocks autoplay), keeps playing across every screen, and loops cleanly.
 - Music pauses when you leave the app and picks back up when you come back.

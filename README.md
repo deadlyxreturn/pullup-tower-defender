@@ -194,6 +194,12 @@ Unlocks after 10 blocks. Tap the **trophy on the Home screen** (costs 10 energy)
 
 On the TURRETS screen, tap **SKINS** on any unlocked turret: Gold (40 gems), Ice (60), Neon (90) or Blackout (120). The skin shows in every fight with a glow under the turret.
 
+## Dialogue
+
+- Story scenes before the hand-made blocks (1–42), starring OG, Ricky, Keisha and Big Mo against Lil Purp, Savage, Tony, Marco and Big Duke.
+- Endless blocks get a generated scene: that area's rival plus a crew reply, picked from line pools (`TAUNTP`, `REPLYP`, `EXTRAP` in `index.html`).
+- In-fight chatter (`BANTER`) pops up on wave start, last wave, kill streaks, wrecked towers, HQ hits, low HQ, early waves and boss kills, at most one line every ~9 seconds.
+
 ## Music
 
 **Pull Up Theme** (`assets/music/pullup_theme.mp3`), a 90s boom bap instrumental made with Suno, plays in the background and loops. It starts as soon as the game opens (or on the first tap if the browser blocks autoplay). Set its volume in Settings → MUSIC; slide to 0 to turn it off.
