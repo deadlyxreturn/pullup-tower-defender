@@ -1,6 +1,9 @@
 # Change log
 
 ## Dec 8, 2026 (late night) · v1.5
+- All pop-ups now use the slim style with every button inside the box: Settings, Daily Jobs, Pause, Leave Block, New Unlock, New Enemy, and the win/lose screen.
+- Leave Block pop-up no longer gets stuck small with a half-dark background.
+- Lose screen: no more two HOME buttons (the green one is now UPGRADE). RESTART keeps hard mode and challenge rules.
 - Picking a profile picture now swaps it instantly (no flicker).
 - 6 more profile pictures (white, Mexican, a white lady and more): 16 total.
 - Profile stats redone as colored cards with icons.
