@@ -452,12 +452,13 @@ function mStep(n,t){const s=n%16,bar=Math.floor(n/16)%8,sw=(s%2)?BEAT*.18:0;t+=s
  if(s===0||s===3||s===8||s===11){const f=440*Math.pow(2,(BASS[bar]-69)/12);mNote(f,t,.32,'sawtooth',.28,420)}
  if(s===0&&bar%2===0){const f=440*Math.pow(2,(BASS[bar]+24-69)/12);[1,1.189,1.498].forEach(r=>mNote(f*r,t,1.6,'triangle',.05,1800))}}
 function musTick(){if(!MUS.on)return;while(MUS.next<AC.currentTime+.25){mStep(MUS.step,MUS.next);MUS.next+=BEAT;MUS.step++}}
-function musicStart(){if(S.nomusic||S.mute||MUS.on)return;try{if(!AC)AC=new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();MUS.g=AC.createGain();MUS.g.gain.value=.16;MUS.g.connect(AC.destination);MUS.on=true;MUS.next=AC.currentTime+.15;MUS.step=0;MUS.t=setInterval(musTick,60)}catch(e){}}
+function musicStart(){if(S.nomusic||S.mute||(S.mvol??.7)<=0||MUS.on)return;try{if(!AC)AC=new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();MUS.g=AC.createGain();MUS.g.gain.value=.22*(S.mvol??.7);MUS.g.connect(AC.destination);MUS.on=true;MUS.next=AC.currentTime+.15;MUS.step=0;MUS.t=setInterval(musTick,60)}catch(e){}}
 function musicStop(){MUS.on=false;clearInterval(MUS.t);try{MUS.g&&MUS.g.disconnect()}catch(e){}}
 addEventListener('pointerdown',()=>musicStart(),{passive:true});
 document.addEventListener('visibilitychange',()=>{if(document.hidden)musicStop();});const lastS={};
-function sfx(type){if(S.mute)return;try{if(!AC)AC=new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();const now=AC.currentTime;if(lastS[type]&&now-lastS[type]<(type==='mini'?.07:.04))return;lastS[type]=now;
- const g=AC.createGain();g.connect(AC.destination);
+let SFXG=null;function sfxOut(){if(!SFXG){SFXG=AC.createGain();SFXG.connect(AC.destination)}SFXG.gain.value=S.svol??1;return SFXG}
+function sfx(type){if(S.mute||(S.svol??1)<=0)return;try{if(!AC)AC=new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();const now=AC.currentTime;if(lastS[type]&&now-lastS[type]<(type==='mini'?.07:.04))return;lastS[type]=now;
+ const g=AC.createGain();g.connect(sfxOut());
  if(type==='coin'||type==='up'){const o=AC.createOscillator();o.type='square';o.frequency.setValueAtTime(type==='up'?520:880,now);o.frequency.setValueAtTime(type==='up'?780:1320,now+.07);g.gain.setValueAtTime(.05,now);g.gain.exponentialRampToValueAtTime(.001,now+.18);o.connect(g);o.start(now);o.stop(now+.2);return}
  const len=type==='boom'?.5:type==='snipe'?.22:.07;const b=AC.createBuffer(1,AC.sampleRate*len,AC.sampleRate);const d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/d.length,type==='boom'?1.5:3);
  const src=AC.createBufferSource();src.buffer=b;const f=AC.createBiquadFilter();f.type='lowpass';f.frequency.value=type==='boom'?700:type==='snipe'?2600:type==='mini'?3800:2000;src.connect(f);f.connect(g);g.gain.value=type==='boom'?.35:type==='mini'?.06:.12;src.start(now)}catch(e){}}
@@ -534,7 +535,7 @@ function onlinePop(s){const m=s.add.container(W/2,H/2).setDepth(9900);const clos
  const g=s.add.graphics();m.add(g);[['LEADERBOARDS','Top Boss Rush waves and blocks each week'],['GANGS','Team up with other players for rewards'],['FRIENDS','Add players by tag and send gifts'],['BLOCK WARS','Attack other players\' blocks']].forEach(([a,b],i)=>{const y=14+i*44;g.fillStyle(0x0b0f1c,.75);g.fillRoundedRect(-180,y-19,360,38,10);m.add(T(s,-166,y-8,a,14,'#fff',{ox:0}));m.add(T(s,-166,y+9,b,11,'#9fb3cc',{ox:0}))});
  m.add(button(s,0,200,170,40,'gray','CLOSE',close,16));m.setScale(.7);s.tweens.add({targets:m,scale:1,duration:260,ease:'Back.out'})}
 function backBtn(s,x,y,fn){const c=s.add.container(x,y);const im=s.add.image(0,0,'ui_back');im.setScale(54/im.width);c.add(im);press(s,im,fn,c);return c}
-function navBar(s,active,bare){if(!bare){const g=s.add.graphics();g.fillStyle(0x0b0d14,.92);g.fillRect(0,852,W,H-852);g.fillStyle(0xd6a440,1);g.fillRect(0,852,W,2)}
+function navBar(s,active){{const g=s.add.graphics();g.fillGradientStyle(0x1b2136,0x1b2136,0x06080e,0x06080e,1);g.fillRect(0,850,W,H-850);g.fillStyle(0x000000,.5);g.fillRect(0,846,W,4);g.fillStyle(0xd6a440,1);g.fillRect(0,850,W,3);g.fillStyle(0xffe08a,.6);g.fillRect(0,850,W,1)}
  NAVX.forEach(([a,b],i)=>{const x=(a+b)/2;if(NAVS[i]===active){const gl=s.add.graphics();gl.fillStyle(0xffd34d,.28);gl.fillRoundedRect(a-4,857,b-a+8,104,22);gl.fillStyle(0xffd34d,1);gl.fillRoundedRect(x-22,954,44,5,3)}
   const c=s.add.container(x,903);const im=s.add.image(0,0,NAVK[i]);const sc=(b-a)*.9/im.width;im.setScale(sc);c.add(im);c.add(T(s,0,(im.displayHeight/2)-19,NAVL[i],14,'#fff'));c._bs=1;if(NAVS[i]!==active)im.setAlpha(.92);
   if(NAVS[i]==='Online'){c.add(s.add.circle(34,-36,9,0xc77dff).setStrokeStyle(2,0xffffff));c.add(T(s,34,-37,'!',11,'#fff'))}
@@ -557,7 +558,15 @@ class Home extends Phaser.Scene{constructor(){super('Home')}
   const g=this.add.graphics();m.add(g);
   const row=(y,label,key,inv)=>{g.fillStyle(0x0b0f1c,.75);g.fillRoundedRect(-180,y-22,360,44,11);g.lineStyle(2,0x3a4a6e,1);g.strokeRoundedRect(-180,y-22,360,44,11);
    m.add(T(this,-162,y,label,17,'#fff',{ox:0}));const on=()=>inv?!S[key]:!!S[key];const b=button(this,120,y,96,34,on()?'green':'gray',on()?'ON':'OFF',()=>{S[key]=!S[key];save();if(key==='mute'||key==='nomusic'){if(S.mute||S.nomusic)musicStop();else musicStart()}if(key==='low'){location.reload();return}m.destroy();this.settings(true)},15);m.add(b)};
-  row(-180,'SOUND','mute',true);row(-130,'MUSIC','nomusic',true);row(-80,'VIBRATION','novib',true);row(-30,'DAMAGE NUMBERS','nonum',true);row(20,'START AT 2X SPEED','fast2x',false);row(70,'LOW GRAPHICS','low',false);
+  const slide=(y,label,key,def,apply)=>{g.fillStyle(0x0b0f1c,.75);g.fillRoundedRect(-180,y-22,360,44,11);g.lineStyle(2,0x3a4a6e,1);g.strokeRoundedRect(-180,y-22,360,44,11);
+   m.add(T(this,-162,y,label,17,'#fff',{ox:0}));const x0=-36,x1=110,tg=this.add.graphics();m.add(tg);const pct=T(this,146,y,'',13,'#ffd34d');m.add(pct);
+   const knob=this.add.circle(0,y,11,0xffd34d).setStrokeStyle(3,0x6b4a10);m.add(knob);
+   const draw=v=>{tg.clear();tg.fillStyle(0x05070d,1);tg.fillRoundedRect(x0,y-5,x1-x0,10,5);if(v>0){tg.fillGradientStyle(0x7dff8f,0x7dff8f,0x2c9a2a,0x2c9a2a,1);tg.fillRoundedRect(x0,y-5,Math.max(10,(x1-x0)*v),10,5)}knob.x=x0+(x1-x0)*v;pct.setText(Math.round(v*100)+'%')};
+   draw(S[key]??def);const hz=this.add.rectangle((x0+x1)/2,y,x1-x0+30,40,0,.001).setInteractive({useHandCursor:true});m.add(hz);let drag=false;
+   const set=p=>{const lx=(p.worldX-m.x)/m.scaleX;const v=Math.round(Phaser.Math.Clamp((lx-x0)/(x1-x0),0,1)*20)/20;if(v!==S[key]){S[key]=v;draw(v);apply(v)}};
+   hz.on('pointerdown',p=>{drag=true;set(p)});this.input.on('pointermove',p=>{if(drag&&p.isDown)set(p)});this.input.on('pointerup',()=>{if(drag){drag=false;save();sfx('coin')}})};
+  slide(-180,'SOUND','svol',1,v=>{S.mute=v<=0});
+  slide(-130,'MUSIC','mvol',.7,v=>{S.nomusic=v<=0;if(v<=0)musicStop();else if(!MUS.on)musicStart();else if(MUS.g)MUS.g.gain.value=.22*v});row(-80,'VIBRATION','novib',true);row(-30,'DAMAGE NUMBERS','nonum',true);row(20,'START AT 2X SPEED','fast2x',false);row(70,'LOW GRAPHICS','low',false);
   m.add(button(this,0,128,260,40,'blue','REPLAY STORY',()=>{S.told=[];S.seen=['runner'];save();toast(this,'Story + intros will play again')},16));
   let armed=false;const rb=button(this,0,176,260,40,'red','RESET GAME',()=>{if(!armed){armed=true;rb.t.setText('TAP AGAIN TO RESET');return}S=JSON.parse(JSON.stringify(DEF));S.eT=Date.now();save();this.scene.restart()},16);m.add(rb);
   m.add(T(this,0,222,'PULL UP Tower Defender · v1.6',12,'#9fb3cc'));
@@ -568,7 +577,7 @@ class Home extends Phaser.Scene{constructor(){super('Home')}
   const tag=this.add.graphics();tag.fillStyle(0x0b0d14,.72);tag.fillRoundedRect(100,724,340,38,19);
   T(this,270,743,`LEVEL ${lvl+1} · ${getLevel(lvl).name}`,19,'#fff');
   const pb=this.add.image(270,808.5,'btn_pullup');const s0=218/pb.width;pb.setScale(s0);pb._bs=s0;press(this,pb,()=>this.time.delayedCall(90,()=>startLevel(this,lvl)));
-  navBar(this,null,true);
+  navBar(this,null);
   // side buttons: two neat columns, same size, same label spacing
   const mk=(x,y,ic,lab,fn,badge,sub,dim)=>{const c=this.add.container(x,y);const im=this.add.image(0,0,ic);im.setScale(56/Math.max(im.width,im.height));im._bs=im.scale;if(dim)im.setTint(0x666b77);
    c.add([im,T(this,0,37,lab,11,'#fff')]);if(sub)c.add(T(this,0,51,sub[0],10,sub[1]));

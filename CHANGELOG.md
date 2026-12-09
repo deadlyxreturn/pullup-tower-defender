@@ -6,6 +6,8 @@
 - **Turret skins:** Gold, Ice, Neon and Blackout for every turret, bought with gems.
 - **Music:** a background beat with its own MUSIC toggle.
 - **Low Graphics** setting for older phones.
+- Bottom bar now sits on its own solid dock on every screen (the old buttons painted into the Home background no longer show through).
+- Settings: SOUND and MUSIC are now volume sliders.
 - Spacing fixes: RANDOM BLOCK no longer touches the Turf tabs, CREW tabs sit below the title, bottom bar buttons are a bit smaller so the labels clear the screen edge.
 - Settings panel fits the new toggles; pause-menu sound also mutes the music.
 

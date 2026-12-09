@@ -162,7 +162,7 @@ Bosses talk when they roll in. From block 15 on they come back once with a **2nd
 
 - **Daily Rewards** (calendar): a 7-day login streak that pops up once a day. Day 1 $300, Day 2 5 gems, Day 3 2 power-ups, Day 4 $800, Day 5 10 gems, Day 6 2 backups + 10 energy, Day 7 a gold chest + 25 gems. Miss a day and it starts over.
 - **Daily Spin** (wheel): one free spin a day, extra spins for 10 gems. Prizes: cash, gems, an airstrike, energy, a backup, or a 30-gem jackpot.
-- **Settings** (gear, top right): sound, music, vibration, damage numbers, start at 2x speed, **Low Graphics** (sharper effects off and lighter rendering for older phones), replay story, reset game.
+- **Settings** (gear, top right): sound and music volume sliders, vibration, damage numbers, start at 2x speed, **Low Graphics** (sharper effects off and lighter rendering for older phones), replay story, reset game.
 
 ## Boss Rush (daily)
 
