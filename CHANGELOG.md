@@ -1,6 +1,8 @@
 # Change log
 
 ## Dec 8, 2026 (late night) · v1.5
+- 6 more profile pictures (white, Mexican, a white lady and more): 16 total.
+- Profile stats redone as colored cards with icons.
 - Name box now sits centered on the game (also on wide screens) and uses the game's gold panel and green button art.
 - **Profile:** pick your name on first launch, choose from 10 profile pictures, see your stats. Your picture and level sit at the top left of Home.
 - **Player level + XP:** every fight earns XP; each level up pays +10 gems. XP bar on the win screen.

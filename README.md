@@ -140,7 +140,7 @@ Bosses talk when they roll in. From block 15 on they come back once with a **2nd
 ## Your profile
 
 - **Name:** the game asks for your name the first time you open it. Change it any time with the pencil in your profile.
-- **Profile picture:** tap your picture (top left of Home) and pick from 10 faces.
+- **Profile picture:** tap your picture (top left of Home) and pick from 16 faces.
 - **Player level:** every fight gives XP (more for wins, stars and higher blocks). Each level up pays **+10 gems**. Your level shows on the shield under your picture.
 - **Stats:** blocks taken, 3-star blocks, games, wins, enemies down, bosses down, rides wrecked, turrets built, waves survived, cash earned.
 
