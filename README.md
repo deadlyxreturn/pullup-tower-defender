@@ -31,8 +31,8 @@ Works in any phone or desktop browser. Progress saves in the browser on that dev
 | 17–21 | Eastside | Big Duke | Houses, church, barbershop, taco truck |
 | 22–26 | Little Italy | Tony | Cobblestone, restaurant, social club, cigar shop, bank |
 | 27–31 | The Projects | Savage | Project towers, basketball court, bodega, chicken spot |
-| 37–41 | Boardwalk | Savage | Sand, lifeguard tower, taco stand, skate park, muscle beach gym, surf shop |
 | 32–36 | Chop Shop | Marco | Junkyard, chop shop garage, crushed car stacks, tire shop, car crusher, paint booth |
+| 37–41 | Boardwalk | Savage | Sand, lifeguard tower, taco stand, skate park, muscle beach gym, surf shop |
 
 *(After that the six areas repeat, harder each time.)*
 
@@ -74,6 +74,7 @@ Pick one hero to bring into every fight. In a level, tap the hero button, then a
 | OG | Free after 3 blocks | Golden revolver | Nearby towers +20% damage. **FOCUS FIRE**: all towers shoot 2x faster |
 | Ricky | 40 gems, after 8 blocks | Two pistols | **SPRAY**: 30-shot bullet storm |
 | Keisha | 60 gems, after 14 blocks | SMG | Kills near her pay +50% cash. **PAYDAY**: instant cash |
+| Big Mo | 90 gems, after 20 blocks | Grenade launcher | Every shot splashes nearby enemies. **GRENADE RAIN**: 6 big blasts on the road |
 
 **GANG → PERKS:** upgrade HQ health, starting cash and backup.
 
@@ -122,14 +123,36 @@ The **BACKUP** button sends a lowrider. It pulls up behind the biggest group of 
 | Rocket Man | 33 | Fires firework rockets at your towers |
 | Courier | 34 | Super fast skater, dodges shots |
 | Hopper | 35 | Lowrider on hydraulics, hops over slows |
+| Flamethrower | 43 | Torches towers next to the road (animated walk) |
+| Dirt Bike | 44 | Very fast, dodges shots |
+| Hacker | 45 | Hacks a tower so it stops shooting for 3 seconds (animated walk) |
+| Four-Wheeler | 46 | Tough quad |
+| Armored Truck | 47 | Heavy armor, lots of HP |
 
-**Bosses:** Big guy, Van, Tow truck, Big Duke (block 22+), Ice cream truck, Mob Limo (block 25+, drops hitmen), Monster Truck (block 36+, stomps towers near the road).
+**Bosses:** Big guy, Van, Tow truck, Big Duke (block 22+), Ice cream truck, Mob Limo (block 25+, drops hitmen), Monster Truck (block 36+, stomps towers near the road), **Brutus** the giant pit bull (block 48+, animated run; his ROAR makes nearby enemies run faster).
 Bosses talk when they roll in. From block 15 on they come back once with a **2nd life**.
 
 ## Story cast
 
-- **Your crew:** OG, Ricky, Keisha.
+- **Your crew:** OG, Ricky, Keisha, Big Mo.
 - **Rivals:** Lil Purp, Savage (Westside), Tony (Downtown and Little Italy), Marco (The Yards), Big Duke (Eastside).
+
+## Your profile
+
+- **Name:** the game asks for your name the first time you open it. Change it any time with the pencil in your profile.
+- **Profile picture:** tap your picture (top left of Home) and pick from 10 faces.
+- **Player level:** every fight gives XP (more for wins, stars and higher blocks). Each level up pays **+10 gems**. Your level shows on the shield under your picture.
+- **Stats:** blocks taken, 3-star blocks, games, wins, enemies down, bosses down, rides wrecked, turrets built, waves survived, cash earned.
+
+## Trophies and Enemy Book (Home screen)
+
+- **Trophies** (gold medal): 8 trophies with 3 tiers each (takedowns, bosses, rides wrecked, blocks, 3-stars, turrets built, cash earned, player level). Each tier pays 10 / 25 / 60 gems. Tap to claim.
+- **Enemy Book** (purple book): every enemy you've run into, with what it does, its HP and speed. Ones you haven't met yet show as **?**.
+
+## Hard mode and Challenges (TURF screen)
+
+- **HARD tab** (unlocks at 10 blocks): replay any block you've beaten. Enemies have +80% HP and move 10% faster. Pays **2x cash** and **5 gems per new star**. Hard stars show in red.
+- **CHALLENGES tab:** 3 new challenges every day on random maps, with special rules like NO POWER-UPS, GLASS HQ (30% health), BROKE (half cash), SPEED DEMONS, TANKS or SOLO (no hero). Pays **15 / 20 / 30 gems**, once each per day.
 
 ## Daily stuff on the Home screen
 
@@ -152,7 +175,7 @@ Unlocks after 10 blocks. Tap the **trophy on the Home screen** (costs 10 energy)
 - **Cash bags** drop next to the road during waves and fly to your cash on their own.
 - **Energy:** each block costs 5. Energy refills over time and can stack past 30 with packs, daily drops and wins.
 - **Shop:** power-up packs, Power Crate, Backup, energy, cash, daily drop. *(Prototype: no real money.)*
-- **MENU (Home):** Replay Story, Reset Game. The pause menu also has Replay Story.
+- **Settings (gear on Home):** Replay Story, Reset Game and the toggles. The pause menu also has Replay Story.
 
 ---
 
@@ -175,6 +198,9 @@ manifest.json, icon-*.png ← home-screen app icon + settings
 | `e_` | Walking enemies |
 | `p_` | Story portraits (`p_og`, `p_savage`…) and map props (`p_hq`, `p_lamp`…) |
 | `hr_` / `hb_` | Hero sprites / hero badges |
+| `av_` | Extra profile pictures |
+| `pf_` | Profile, trophy, enemy book and hard mode icons |
+| `*_0` … `*_3` | Animation frames (walk / run cycles), e.g. `e_flame_0`–`e_flame_3`. Any enemy with `fr:4` in its data plays these frames |
 | `el_` | Element style icons, bullets (`el_b…`) and hits (`el_x…`) |
 | `pu_` | Power-up icons |
 | `r_` | Rewards (chests, clipboard, trophy, gems) |

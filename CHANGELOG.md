@@ -1,5 +1,17 @@
 # Change log
 
+## Dec 8, 2026 (late night) · v1.5
+- **Profile:** pick your name on first launch, choose from 10 profile pictures, see your stats. Your picture and level sit at the top left of Home.
+- **Player level + XP:** every fight earns XP; each level up pays +10 gems. XP bar on the win screen.
+- **Cleaner Home screen:** side buttons in two even columns (Jobs, Boss Rush, Trophies on the left; Daily, Spin, Enemy Book on the right).
+- **Trophies:** 8 trophies × 3 tiers with gem rewards.
+- **Enemy Book:** every enemy you've met, with tips and stats.
+- **Hard mode** (TURF → HARD): replay beaten blocks with tougher enemies for 2x cash and extra gems.
+- **Daily Challenges** (TURF → CHALLENGES): 3 rule-twist maps a day for gems.
+- **New hero, Big Mo:** grenade launcher with splash damage, GRENADE RAIN ability.
+- **New enemies:** Flamethrower, Hacker, Dirt Bike, Four-Wheeler, Armored Truck, and the **Brutus** boss dog.
+- **Real animation frames:** Flamethrower and Hacker have 4-frame walk cycles, and Brutus has a 4-frame run cycle.
+
 ## Dec 8, 2026 (night)
 - Daily Rewards and Daily Spin pop-ups cleaned up: slimmer frame, aligned cards, X inside the box, smaller buttons.
 - **Daily Rewards:** 7-day login streak with a gold chest on day 7.
