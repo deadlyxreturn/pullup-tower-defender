@@ -536,8 +536,8 @@ function onlinePop(s){const m=s.add.container(W/2,H/2).setDepth(9900);const clos
 function backBtn(s,x,y,fn){const c=s.add.container(x,y);const im=s.add.image(0,0,'ui_back');im.setScale(54/im.width);c.add(im);press(s,im,fn,c);return c}
 function navBar(s,active,bare){if(!bare){const g=s.add.graphics();g.fillStyle(0x0b0d14,.92);g.fillRect(0,852,W,H-852);g.fillStyle(0xd6a440,1);g.fillRect(0,852,W,2)}
  NAVX.forEach(([a,b],i)=>{const x=(a+b)/2;if(NAVS[i]===active){const gl=s.add.graphics();gl.fillStyle(0xffd34d,.28);gl.fillRoundedRect(a-4,857,b-a+8,104,22);gl.fillStyle(0xffd34d,1);gl.fillRoundedRect(x-22,954,44,5,3)}
-  const c=s.add.container(x,906);const im=s.add.image(0,0,NAVK[i]);const sc=(b-a)/im.width;im.setScale(sc);c.add(im);c.add(T(s,0,(im.displayHeight/2)-20,NAVL[i],15,'#fff'));c._bs=1;if(NAVS[i]!==active)im.setAlpha(.92);
-  if(NAVS[i]==='Online'){c.add(s.add.circle(38,-40,9,0xc77dff).setStrokeStyle(2,0xffffff));c.add(T(s,38,-41,'!',11,'#fff'))}
+  const c=s.add.container(x,903);const im=s.add.image(0,0,NAVK[i]);const sc=(b-a)*.9/im.width;im.setScale(sc);c.add(im);c.add(T(s,0,(im.displayHeight/2)-19,NAVL[i],14,'#fff'));c._bs=1;if(NAVS[i]!==active)im.setAlpha(.92);
+  if(NAVS[i]==='Online'){c.add(s.add.circle(34,-36,9,0xc77dff).setStrokeStyle(2,0xffffff));c.add(T(s,34,-37,'!',11,'#fff'))}
   press(s,im,()=>{if(NAVS[i]===active)return;if(NAVS[i]==='Online')return onlinePop(s);s.time.delayedCall(90,()=>s.scene.start(NAVS[i]))},c)})}
 
 /* ---------- Boot ---------- */
@@ -593,7 +593,7 @@ function startLevel(s,i,seed,opt){if(seed==null&&i>S.stars.length){toast(s,'Clea
 /* ---------- Turf (scrolling list of every block) ---------- */
 class Turf extends Phaser.Scene{constructor(){super('Turf')}
  create(d){const tab=(d&&d.tab)||'norm',HD=tab==='hard',hOpen=beat()>=HARD_AT;header(this,'TURF');
-  [['norm','NORMAL'],['hard','HARD'],['ch','CHALLENGES']].forEach(([k,l],i)=>{const lock=k==='hard'&&!hOpen;const b=button(this,W/2+(i-1)*156,156,148,36,k===tab?'green':lock?'gray':'navy',l,()=>{if(lock)return toast(this,'Beat '+HARD_AT+' blocks to unlock HARD');if(k!==tab)this.scene.restart({tab:k})},14);
+  [['norm','NORMAL'],['hard','HARD'],['ch','CHALLENGES']].forEach(([k,l],i)=>{const lock=k==='hard'&&!hOpen;const b=button(this,W/2+(i-1)*156,152,148,34,k===tab?'green':lock?'gray':'navy',l,()=>{if(lock)return toast(this,'Beat '+HARD_AT+' blocks to unlock HARD');if(k!==tab)this.scene.restart({tab:k})},14);
    if(k==='ch'&&dailyCh().some((c,j)=>!chDone(j))){b.add(this.add.circle(66,-16,8,0xe53935).setStrokeStyle(2,0xffffff));b.add(T(this,66,-17,'!',10,'#fff'))}});
   if(tab==='ch'){T(this,W/2,204,'New challenges every day',20,'#ffd34d');T(this,W/2,232,'Special rules · random map · gem rewards',13,'#ffe7a8');
    dailyCh().forEach((c,i)=>{const y=340+i*156,done=chDone(i);const k=this.add.container(W/2,y);const bg=this.add.image(0,0,done?'ui_gray':'ui_navy');bg.setScale(470/bg.width);bg.displayHeight=140;k.add(bg);
@@ -601,8 +601,8 @@ class Turf extends Phaser.Scene{constructor(){super('Turf')}
     k.add(fitIcon(this,128,-40,'ic_gem',26));k.add(T(this,150,-40,'+'+c.gems,18,'#ff9ff0',{ox:0}));
     if(done)k.add(T(this,150,18,'DONE TODAY',16,'#7dff8f'));else k.add(button(this,150,18,130,40,'green','PLAY',()=>startLevel(this,c.lv,c.seed,{rules:c.rules,chi:i}),18))})}
   else if(HD){T(this,W/2,206,'HARD MODE',24,'#ff6b6b');T(this,W/2,236,'Enemies +80% HP · 2x cash · 5 gems a star',13,'#ffe7a8')}
-  else{const rb=this.add.container(W/2,208).setDepth(5);const rbi=this.add.image(0,0,'ui_green');rbi.setScale(300/rbi.width);rbi._bs=rbi.scale;rb.add([rbi,T(this,0,-2,'RANDOM BLOCK',24,'#fff')]);press(this,rbi,()=>this.time.delayedCall(90,()=>startLevel(this,Math.max(S.stars.length,3),Math.floor(Math.random()*1e9))),rb);
-  T(this,W/2,248,'new map, new enemy mix every time',13,'#ffe7a8').setDepth(5)}
+  else{const rb=this.add.container(W/2,214).setDepth(5);const rbi=this.add.image(0,0,'ui_green');rbi.setScale(240/rbi.width);rbi._bs=rbi.scale;rb.add([rbi,T(this,0,-2,'RANDOM BLOCK',20,'#fff')]);press(this,rbi,()=>this.time.delayedCall(90,()=>startLevel(this,Math.max(S.stars.length,3),Math.floor(Math.random()*1e9))),rb);
+  T(this,W/2,250,'new map, new enemy mix every time',12,'#ffe7a8').setDepth(5)}
   if(tab!=='ch'){const list=this.add.container(0,0).setDepth(1);const cov=this.add.graphics().setDepth(4);cov.fillGradientStyle(0x2a2347,0x2a2347,0x232039,0x232039,1);cov.fillRect(0,0,W,264);this.children.list.forEach((o,i)=>{if(o!==list&&o!==cov)o.setDepth(i<2?-2:5)});
   const show=HD?S.stars.filter(Boolean).length:Math.min(MAXLV,S.stars.length+8),RH=120;
   for(let i=0;i<show;i++){const L=getLevel(i),y=330+i*RH,locked=!HD&&i>S.stars.length,cur=!HD&&i===S.stars.length,st=HD?((S.hard||[])[i]||0):(S.stars[i]||0);const c=this.add.container(W/2,y);list.add(c);
@@ -641,7 +641,7 @@ class Upgrades extends Phaser.Scene{constructor(){super('Upgrades')}
 /* ---------- Gang ---------- */
 class Gang extends Phaser.Scene{constructor(){super('Gang')}
  create(data){heroOk();const tab=(data&&data.tab)||this.tab||'crew';this.tab=tab;header(this,'CREW');
-  [['crew','CREW',-90],['perks','PERKS',90]].forEach(([k,l,x])=>button(this,W/2+x,150,160,40,tab===k?'gold':'navy',l,()=>{this.tab=k;this.scene.restart({tab:k})},17));
+  [['crew','CREW',-90],['perks','PERKS',90]].forEach(([k,l,x])=>button(this,W/2+x,160,160,36,tab===k?'gold':'navy',l,()=>{this.tab=k;this.scene.restart({tab:k})},17));
   if(tab==='crew'){Object.keys(HERO).forEach((k,i)=>{const h=HERO[k],y=244+i*126,lv=S.hero[k],open=beat()>=h.unl;const c=this.add.container(W/2,y);c.add(cardImg(this));
    const ic=this.add.image(-168,0,h.b);ic.setScale(78/ic.width);c.add(ic);if(!open||!lv)ic.setTint(open?0x9aa0aa:0x555a66);
    c.add(T(this,-122,-34,h.n+(lv?'  LV '+lv:''),20,'#ffd34d',{ox:0}));c.add(T(this,-122,-13,h.d,10,'#e8edf3',{ox:0,wrap:250}));c.add(T(this,-122,9,h.a.split(':')[0]+': '+h.a.split(':')[1].trim(),10,'#9ff5c8',{ox:0,wrap:250}));
