@@ -523,7 +523,7 @@ class Home extends Phaser.Scene{constructor(){super('Home')}
   row(-172,'SOUND','mute',true);row(-120,'VIBRATION','novib',true);row(-68,'DAMAGE NUMBERS','nonum',true);row(-16,'START AT 2X SPEED','fast2x',false);
   m.add(button(this,0,42,260,40,'blue','REPLAY STORY',()=>{S.told=[];S.seen=['runner'];save();toast(this,'Story + intros will play again')},16));
   let armed=false;const rb=button(this,0,92,260,40,'red','RESET GAME',()=>{if(!armed){armed=true;rb.t.setText('TAP AGAIN TO RESET');return}S=JSON.parse(JSON.stringify(DEF));S.eT=Date.now();save();this.scene.restart()},16);m.add(rb);
-  m.add(T(this,0,142,'PULL UP Tower Defender · v1.5',12,'#9fb3cc'));m.add(T(this,0,160,'Art made with ChatGPT · Game by '+(S.name||'deadlyxreturn'),11,'#9fb3cc'));
+  m.add(T(this,0,150,'PULL UP Tower Defender · v1.5',12,'#9fb3cc'));
   m.add(button(this,0,210,170,40,'gray','CLOSE',close,16));if(!arguments[0]){m.setScale(.7);this.tweens.add({targets:m,scale:1,duration:260,ease:'Back.out'})}}
  create(){cam(this);const k=540/1438;this.add.image(0,0,'homebg').setOrigin(0).setDisplaySize(540,967);
   resStrip(this,190);
