@@ -408,6 +408,9 @@ function cv(w,h){const c=document.createElement('canvas');c.width=w;c.height=h;r
 function rr(x,c,y,w,h,r){x.beginPath();x.moveTo(c+r,y);x.arcTo(c+w,y,c+w,y+h,r);x.arcTo(c+w,y+h,c,y+h,r);x.arcTo(c,y+h,c,y,r);x.arcTo(c,y,c+w,y,r);x.closePath()}
 const RES=S.low?1:2;
 function addTex(scene,key,w,h,fn){if(scene.textures.exists(key))scene.textures.remove(key);const[c,x]=cv(w*RES,h*RES);x.scale(RES,RES);fn(x,w,h);const t=scene.textures.addCanvas(key,c);t.source[0].resolution=RES}
+function mkAudioIcons(sc){if(sc.textures.exists('ic_snd'))return;
+ addTex(sc,'ic_snd',64,64,x=>{x.fillStyle='#fff';x.strokeStyle='#fff';x.lineCap='round';x.beginPath();x.moveTo(10,24);x.lineTo(22,24);x.lineTo(36,12);x.lineTo(36,52);x.lineTo(22,40);x.lineTo(10,40);x.closePath();x.fill();x.lineWidth=5;x.beginPath();x.arc(36,32,10,-.9,.9);x.stroke();x.beginPath();x.arc(36,32,19,-.9,.9);x.stroke()});
+ addTex(sc,'ic_mus',64,64,x=>{x.fillStyle='#fff';x.strokeStyle='#fff';x.lineWidth=5;x.beginPath();x.ellipse(20,47,9,7,-.4,0,7);x.fill();x.beginPath();x.ellipse(46,41,9,7,-.4,0,7);x.fill();x.fillRect(25,12,5,36);x.fillRect(51,6,5,36);x.beginPath();x.moveTo(25,12);x.lineTo(56,6);x.lineTo(56,15);x.lineTo(25,21);x.closePath();x.fill()})}
 if(window.Phaser)for(const C of[Phaser.GameObjects.Image,Phaser.GameObjects.Sprite]){const o=C.prototype.setSizeToFrame;C.prototype.setSizeToFrame=function(f){o.call(this,f);f=f||this.frame;const r=(f&&f.source&&f.source.resolution)||1;if(r!==1){this.width=f.realWidth/r;this.height=f.realHeight/r;if(this.input&&!this.input.customHitArea){this.input.hitArea.width=this.width;this.input.hitArea.height=this.height}}return this}}
 const cam=(s)=>s.cameras.main.setZoom(RES).centerOn(W/2,H/2);
 const PAL={green:['#5fe07a','#1f9a43','#0c4a1e'],gold:['#ffe066','#e8920f','#6b3a05'],red:['#ff6b6b','#b9202b','#5a0c12'],blue:['#5b97ff','#2048b8','#0c1f5a'],gray:['#a9b1ba','#5d656e','#2a2f35'],navy:['#33415c','#1b2336','#0b0f19']};
@@ -442,22 +445,15 @@ function placeholder(s,key){const veh=key.startsWith('v_');const w=veh?96:64,h=v
 
 /* ---------- audio ---------- */
 let AC=null;
-/* background beat: made live with WebAudio, no files */
-const MUS={on:false,t:null,next:0,step:0,g:null};const BEAT=60/86/4;
-const BASS=[45,45,41,41,43,43,40,40];
-function mNote(f,t,len,type,vol,cut){const o=AC.createOscillator(),g=AC.createGain(),lp=AC.createBiquadFilter();o.type=type;o.frequency.value=f;lp.type='lowpass';lp.frequency.value=cut;g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+len);o.connect(lp);lp.connect(g);g.connect(MUS.g);o.start(t);o.stop(t+len+.02)}
-function mNoise(t,len,vol,type,freq){const b=AC.createBuffer(1,AC.sampleRate*len,AC.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/d.length,2);const src=AC.createBufferSource();src.buffer=b;const f=AC.createBiquadFilter();f.type=type;f.frequency.value=freq;const g=AC.createGain();g.gain.value=vol;src.connect(f);f.connect(g);g.connect(MUS.g);src.start(t)}
-function mStep(n,t){const s=n%16,bar=Math.floor(n/16)%8,sw=(s%2)?BEAT*.18:0;t+=sw;
- if(s===0||s===7||s===10){const o=AC.createOscillator(),g=AC.createGain();o.frequency.setValueAtTime(140,t);o.frequency.exponentialRampToValueAtTime(42,t+.28);g.gain.setValueAtTime(.9,t);g.gain.exponentialRampToValueAtTime(.001,t+.32);o.connect(g);g.connect(MUS.g);o.start(t);o.stop(t+.34)}
- if(s===4||s===12){mNoise(t,.16,.5,'bandpass',1900);mNote(190,t,.08,'triangle',.25,2000)}
- if(s%2===0)mNoise(t,.035,s%4===2?.22:.12,'highpass',7500);
- if(s===0||s===3||s===8||s===11){const f=440*Math.pow(2,(BASS[bar]-69)/12);mNote(f,t,.32,'sawtooth',.28,420)}
- if(s===0&&bar%2===0){const f=440*Math.pow(2,(BASS[bar]+24-69)/12);[1,1.189,1.498].forEach(r=>mNote(f*r,t,1.6,'triangle',.05,1800))}}
-function musTick(){if(!MUS.on)return;while(MUS.next<AC.currentTime+.25){mStep(MUS.step,MUS.next);MUS.next+=BEAT;MUS.step++}}
-function musicStart(){if(S.nomusic||S.mute||(S.mvol??.7)<=0||MUS.on)return;try{if(!AC)AC=new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();MUS.g=AC.createGain();MUS.g.gain.value=.22*(S.mvol??.7);MUS.g.connect(AC.destination);MUS.on=true;MUS.next=AC.currentTime+.15;MUS.step=0;MUS.t=setInterval(musTick,60)}catch(e){}}
-function musicStop(){MUS.on=false;clearInterval(MUS.t);try{MUS.g&&MUS.g.disconnect()}catch(e){}}
-addEventListener('pointerdown',()=>musicStart(),{passive:true});
-document.addEventListener('visibilitychange',()=>{if(document.hidden)musicStop();});const lastS={};
+/* background music: Pull Up Theme (Suno instrumental), loops forever */
+const MUS={on:false,g:null,el:null,src:null};const MUSV=.5;window.__MUS=MUS;
+function musPrep(){if(MUS.el)return;try{MUS.el=new Audio('assets/music/pullup_theme.mp3');MUS.el.loop=true;MUS.el.preload='auto'}catch(e){}}
+function musicStart(){if(S.nomusic||S.mute||(S.mvol??.7)<=0)return;try{if(!AC)AC=new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();musPrep();if(!MUS.src){MUS.src=AC.createMediaElementSource(MUS.el);MUS.g=AC.createGain();MUS.src.connect(MUS.g);MUS.g.connect(AC.destination)}MUS.g.gain.value=MUSV*(S.mvol??.7);if(MUS.on&&!MUS.el.paused)return;MUS.on=true;const p=MUS.el.play();if(p&&p.catch)p.catch(()=>{MUS.on=false})}catch(e){MUS.on=false}}
+function musicStop(){MUS.on=false;try{MUS.el&&MUS.el.pause()}catch(e){}}
+function musicVol(v){if(MUS.g)MUS.g.gain.value=MUSV*v}
+musPrep();addEventListener('load',()=>musicStart());
+['pointerdown','keydown','touchend'].forEach(ev=>addEventListener(ev,()=>musicStart(),{passive:true}));
+document.addEventListener('visibilitychange',()=>{if(document.hidden)musicStop();else musicStart()});const lastS={};
 let SFXG=null;function sfxOut(){if(!SFXG){SFXG=AC.createGain();SFXG.connect(AC.destination)}SFXG.gain.value=S.svol??1;return SFXG}
 function sfx(type){if(S.mute||(S.svol??1)<=0)return;try{if(!AC)AC=new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();const now=AC.currentTime;if(lastS[type]&&now-lastS[type]<(type==='mini'?.07:.04))return;lastS[type]=now;
  const g=AC.createGain();g.connect(sfxOut());
@@ -555,23 +551,29 @@ class Boot extends Phaser.Scene{constructor(){super('Boot')}
 
 /* ---------- Home (the mockup, made live) ---------- */
 class Home extends Phaser.Scene{constructor(){super('Home')}
- settings(){const m=this.add.container(W/2,H/2).setDepth(9900);const close=()=>m.destroy();m.add(this.add.rectangle(0,0,W,H,0x000000,.7).setInteractive());m.add(pnlS(this,420,640));
+ settings(){mkAudioIcons(this);const m=this.add.container(W/2,H/2).setDepth(9900);const close=()=>m.destroy();m.add(this.add.rectangle(0,0,W,H,0x000000,.7).setInteractive());m.add(pnlS(this,420,640));
   m.add(T(this,0,-268,'SETTINGS',30,'#ffd34d'));m.add(button(this,174,-268,34,30,'red','X',close,15));
   const g=this.add.graphics();m.add(g);
   const row=(y,label,key,inv)=>{g.fillStyle(0x0b0f1c,.75);g.fillRoundedRect(-180,y-22,360,44,11);g.lineStyle(2,0x3a4a6e,1);g.strokeRoundedRect(-180,y-22,360,44,11);
    m.add(T(this,-162,y,label,17,'#fff',{ox:0}));const on=()=>inv?!S[key]:!!S[key];const b=button(this,120,y,96,34,on()?'green':'gray',on()?'ON':'OFF',()=>{S[key]=!S[key];save();if(key==='mute'||key==='nomusic'){if(S.mute||S.nomusic)musicStop();else musicStart()}if(key==='low'){location.reload();return}m.destroy();this.settings(true)},15);m.add(b)};
-  const slide=(y,label,key,def,apply)=>{g.fillStyle(0x0b0f1c,.75);g.fillRoundedRect(-180,y-22,360,44,11);g.lineStyle(2,0x3a4a6e,1);g.strokeRoundedRect(-180,y-22,360,44,11);
-   m.add(T(this,-162,y,label,17,'#fff',{ox:0}));const x0=-36,x1=110,tg=this.add.graphics();m.add(tg);const pct=T(this,146,y,'',13,'#ffd34d');m.add(pct);
-   const knob=this.add.circle(0,y,11,0xffd34d).setStrokeStyle(3,0x6b4a10);m.add(knob);
-   const draw=v=>{tg.clear();tg.fillStyle(0x05070d,1);tg.fillRoundedRect(x0,y-5,x1-x0,10,5);if(v>0){tg.fillGradientStyle(0x7dff8f,0x7dff8f,0x2c9a2a,0x2c9a2a,1);tg.fillRoundedRect(x0,y-5,Math.max(10,(x1-x0)*v),10,5)}knob.x=x0+(x1-x0)*v;pct.setText(Math.round(v*100)+'%')};
-   draw(S[key]??def);const hz=this.add.rectangle((x0+x1)/2,y,x1-x0+30,40,0,.001).setInteractive({useHandCursor:true});m.add(hz);let drag=false;
+  const slide=(y,label,key,def,apply,ic,c1,c2,css)=>{g.fillGradientStyle(0x18223a,0x18223a,0x0a0e1a,0x0a0e1a,.92);g.fillRoundedRect(-180,y-22,360,44,11);g.lineStyle(2,c2,.9);g.strokeRoundedRect(-180,y-22,360,44,11);g.lineStyle(1,0xffffff,.08);g.lineBetween(-170,y-20,170,y-20);
+   g.fillStyle(0x000000,.45);g.fillCircle(-157,y+2,15);g.fillGradientStyle(c1,c1,c2,c2,1);g.fillCircle(-157,y,15);g.lineStyle(2,0x05070d,1);g.strokeCircle(-157,y,15);g.fillStyle(0xffffff,.25);g.fillEllipse(-157,y-7,18,8);
+   m.add(this.add.image(-157,y,ic).setScale(.42));m.add(T(this,-134,y,label,17,'#fff',{ox:0}));
+   const x0=-22,x1=108,tg=this.add.graphics();m.add(tg);const pct=T(this,148,y,'',14,css);m.add(pct);
+   const draw=v=>{tg.clear();const L=x1-x0,fx=x0+L*v;
+    tg.fillStyle(0x000000,.6);tg.fillRoundedRect(x0-3,y-9,L+6,18,9);tg.fillStyle(0x05070d,1);tg.fillRoundedRect(x0,y-6,L,12,6);
+    tg.lineStyle(1,0x3a4a6e,.9);for(let i=1;i<10;i++){const tx=x0+L*i/10;tg.lineBetween(tx,y-3,tx,y+3)}
+    if(v>0){const fw=Math.max(12,L*v);tg.fillGradientStyle(c1,c1,c2,c2,1);tg.fillRoundedRect(x0,y-6,fw,12,6);tg.fillStyle(0xffffff,.32);tg.fillRoundedRect(x0+3,y-5,Math.max(6,fw-6),4,2);tg.fillStyle(c1,.18);tg.fillRoundedRect(x0-2,y-9,fw+4,18,9)}
+    tg.fillStyle(0x000000,.5);tg.fillCircle(fx,y+3,13);tg.fillStyle(0x6b4a10,1);tg.fillCircle(fx,y,13);tg.fillGradientStyle(0xfff0a8,0xfff0a8,0xe0a020,0xe0a020,1);tg.fillCircle(fx,y,10.5);tg.lineStyle(2,0x8a5a10,1);tg.strokeCircle(fx,y,6);tg.fillStyle(0xffffff,.7);tg.fillEllipse(fx-3,y-5,7,4);
+    pct.setText(Math.round(v*100)+'%')};
+   draw(S[key]??def);const hz=this.add.rectangle((x0+x1)/2,y,x1-x0+34,44,0,.001).setInteractive({useHandCursor:true});m.add(hz);let drag=false;
    const set=p=>{const lx=(p.worldX-m.x)/m.scaleX;const v=Math.round(Phaser.Math.Clamp((lx-x0)/(x1-x0),0,1)*20)/20;if(v!==S[key]){S[key]=v;draw(v);apply(v)}};
    hz.on('pointerdown',p=>{drag=true;set(p)});this.input.on('pointermove',p=>{if(drag&&p.isDown)set(p)});this.input.on('pointerup',()=>{if(drag){drag=false;save();sfx('coin')}})};
-  slide(-180,'SOUND','svol',1,v=>{S.mute=v<=0});
-  slide(-130,'MUSIC','mvol',.7,v=>{S.nomusic=v<=0;if(v<=0)musicStop();else if(!MUS.on)musicStart();else if(MUS.g)MUS.g.gain.value=.22*v});row(-80,'VIBRATION','novib',true);row(-30,'DAMAGE NUMBERS','nonum',true);row(20,'START AT 2X SPEED','fast2x',false);row(70,'LOW GRAPHICS','low',false);
+  slide(-180,'SOUND','svol',1,v=>{if(v>0&&S.mute){S.mute=false;musicStart()}},'ic_snd',0x6fd8ff,0x1f6fd0,'#8fe3ff');
+  slide(-130,'MUSIC','mvol',.7,v=>{S.nomusic=v<=0;if(v<=0)musicStop();else{musicVol(v);musicStart()}},'ic_mus',0xffd34d,0xe06a10,'#ffd34d');row(-80,'VIBRATION','novib',true);row(-30,'DAMAGE NUMBERS','nonum',true);row(20,'START AT 2X SPEED','fast2x',false);row(70,'LOW GRAPHICS','low',false);
   m.add(button(this,0,128,260,40,'blue','REPLAY STORY',()=>{S.told=[];S.seen=['runner'];save();toast(this,'Story + intros will play again')},16));
   let armed=false;const rb=button(this,0,176,260,40,'red','RESET GAME',()=>{if(!armed){armed=true;rb.t.setText('TAP AGAIN TO RESET');return}S=JSON.parse(JSON.stringify(DEF));S.eT=Date.now();save();this.scene.restart()},16);m.add(rb);
-  m.add(T(this,0,222,'PULL UP Tower Defender · v1.6',12,'#9fb3cc'));
+  m.add(T(this,0,222,'PULL UP Tower Defender · v1.8',12,'#9fb3cc'));
   m.add(button(this,0,262,170,40,'gray','CLOSE',close,16));if(!arguments[0]){m.setScale(.7);this.tweens.add({targets:m,scale:1,duration:260,ease:'Back.out'})}}
  create(){cam(this);const k=540/1438;this.add.image(0,0,'homebg').setOrigin(0).setDisplaySize(540,967);
   resStrip(this,190);

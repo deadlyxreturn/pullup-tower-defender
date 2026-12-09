@@ -196,7 +196,7 @@ On the TURRETS screen, tap **SKINS** on any unlocked turret: Gold (40 gems), Ice
 
 ## Music
 
-A built-in hood beat plays in the background (made live in the browser, no music files). Turn it off in Settings → MUSIC.
+**Pull Up Theme** (`assets/music/pullup_theme.mp3`), a 90s boom bap instrumental made with Suno, plays in the background and loops. It starts as soon as the game opens (or on the first tap if the browser blocks autoplay). Set its volume in Settings → MUSIC; slide to 0 to turn it off.
 
 ## Rewards and extras
 

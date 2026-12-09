@@ -1,5 +1,11 @@
 # Change log
 
+## Dec 9, 2026 · v1.8 · Real theme song
+- **New music:** "Pull Up Theme", a 90s boom bap instrumental (about 4 minutes) replaces the old built-in beat. It starts right on the beat as soon as the game opens (on your first tap if the phone blocks autoplay), keeps playing across every screen, and loops cleanly.
+- Music pauses when you leave the app and picks back up when you come back.
+- **Better sliders:** SOUND and MUSIC sliders now have icons, glossy blue and gold bars, tick marks and a gold 3D knob.
+- Turning SOUND down to 0 no longer kills the music. They're separate now.
+
 ## Dec 9, 2026 · v1.7 · Bosses fight back
 - **Every area has its own boss** with its own attack: Big Duke slams, the Drive-By Van shoots turrets, Tow King hooks turrets off the road, Ice Cold freezes turrets, The Don hides behind bodyguards, Brutus pounces and crushes, Monster Truck stomps, and **Savage** (new boss, new art) fires rockets and rages at half health.
 - **Boss blocks:** the last block of every area has a tougher boss.
