@@ -20,12 +20,12 @@
 html,body{margin:0;height:100%;background:#0e0f14;overflow:hidden;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;overscroll-behavior:none}
 #game{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
 #nm{position:fixed;inset:0;background:rgba(0,0,0,.72);display:flex;align-items:center;justify-content:center;z-index:50;font-family:'Lilita One',sans-serif}
-#nm .nmb{width:min(82vw,340px);background:linear-gradient(#2a2347,#151a2c);border:3px solid #d6a440;border-radius:18px;padding:18px 18px 16px;text-align:center;box-shadow:0 8px 30px rgba(0,0,0,.6)}
+#nm .nmb{width:82%;max-width:340px;box-sizing:border-box;border:27px solid transparent;border-image:url(assets/frame_panel.webp) 54 fill / 27px stretch;padding:2px 4px 0;text-align:center;filter:drop-shadow(0 8px 18px rgba(0,0,0,.6))}
 #nm .nmt{color:#ffd34d;font-size:22px;text-shadow:0 2px 0 #24140a;margin-bottom:12px}
 #nm input{width:100%;box-sizing:border-box;font:inherit;font-size:22px;text-align:center;padding:9px 10px;border-radius:12px;border:2px solid #3a4a6e;background:#0b0f1c;color:#fff;outline:none}
 #nm input:focus{border-color:#7fd7ff}#nm input.bad{border-color:#ff5050}
 #nm .nmh{color:#9fb3cc;font-size:12px;margin:7px 0 12px}
-#nm button{font:inherit;font-size:19px;color:#fff;text-shadow:0 2px 0 #14320f;padding:9px 30px;border-radius:22px;border:2px solid #0f3d12;background:linear-gradient(#5fd65a,#2c9a2a);cursor:pointer}
+#nm button{font:inherit;font-size:22px;color:#fff;-webkit-text-stroke:5px #14320f;paint-order:stroke fill;text-shadow:0 3px 0 rgba(0,0,0,.45);width:210px;height:52px;padding:0 0 4px;border:0;background:url(assets/ui_green.webp) center/100% 100% no-repeat;cursor:pointer;transition:transform .08s}#nm button:active{transform:scale(.92)}
 #load{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#ffd34d;font:28px 'Lilita One',system-ui,sans-serif;letter-spacing:1px;text-shadow:0 3px 0 #3a2200}
 #load small{color:#9aa3ad;font-size:15px;margin-top:8px;text-shadow:none}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -59,8 +59,8 @@ function addXP(n){const a=plv().l;S.xp=(S.xp||0)+n;const b=plv().l;if(b>a)S.gems
 const cleanName=v=>String(v||'').replace(/[^A-Za-z0-9 _.\-]/g,'').replace(/\s+/g,' ').trim().slice(0,12);
 function askName(done){const old=document.getElementById('nm');if(old)old.remove();const d=document.createElement('div');d.id='nm';
  d.innerHTML=`<div class="nmb"><div class="nmt">WHAT THEY CALL YOU?</div><input id="nmi" maxlength="12" autocomplete="off" spellcheck="false" placeholder="Your name"><div class="nmh">Up to 12 letters or numbers</div><button id="nmo">LET'S GO</button></div>`;
- document.body.appendChild(d);const i=d.querySelector('#nmi');i.value=S.name||'';setTimeout(()=>i.focus(),60);
- const ok=()=>{const v=cleanName(i.value);if(!v){i.classList.add('bad');i.focus();return}S.name=v;save();d.remove();done&&done()};
+ document.body.appendChild(d);const fit=()=>{const c=document.querySelector('#game canvas');if(!c)return;const r=c.getBoundingClientRect();Object.assign(d.style,{inset:'auto',left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px'})};fit();addEventListener('resize',fit);const i=d.querySelector('#nmi');i.value=S.name||'';setTimeout(()=>i.focus(),60);
+ const ok=()=>{const v=cleanName(i.value);if(!v){i.classList.add('bad');i.focus();return}S.name=v;save();removeEventListener('resize',fit);d.remove();done&&done()};
  d.querySelector('#nmo').onclick=ok;i.onkeydown=e=>{if(e.key==='Enter')ok()}}
 function avImg(s,x,y,size,key){const im=s.add.image(x,y,key||S.av||'hb_og');im.setScale(size/Math.max(im.width,im.height));return im}
 function lvBadge(s,x,y,size,l){const c=s.add.container(x,y);const b=s.add.image(0,0,'pf_badge');b.setScale(size/b.height);c.add([b,T(s,0,size*.06,String(l),Math.round(size*.42),'#fff',{stroke:'#0d1f4a'})]);return c}
