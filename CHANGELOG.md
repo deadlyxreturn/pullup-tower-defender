@@ -1,5 +1,11 @@
 # Change log
 
+## Dec 9, 2026 · v1.7 · Bosses fight back
+- **Every area has its own boss** with its own attack: Big Duke slams, the Drive-By Van shoots turrets, Tow King hooks turrets off the road, Ice Cold freezes turrets, The Don hides behind bodyguards, Brutus pounces and crushes, Monster Truck stomps, and **Savage** (new boss, new art) fires rockets and rages at half health.
+- **Boss blocks:** the last block of every area has a tougher boss.
+- **Wrecked turrets pay back half** what you spent on them.
+- Boss warning banner and boss health bar.
+
 ## Dec 9, 2026 · v1.6
 - **New bottom bar:** PLAY, TURRETS, CREW, SHOP and ONLINE (coming soon, shows your player tag and what's coming).
 - **Every walking enemy redrawn** in the gritty 3D style with real 4-frame walk cycles (24 enemies), mostly Black crew in purple.

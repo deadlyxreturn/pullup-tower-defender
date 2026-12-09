@@ -98,6 +98,25 @@ The **BACKUP** button sends a lowrider. It pulls up behind the biggest group of 
 | HQ Shield | 9 blocks | HQ takes no damage for 12 seconds |
 | Cash Drop | 11 blocks | Instant cash for this fight |
 
+## Area bosses
+
+Every area has its own boss that shows up on the last wave of each block in that area. The **last block of each area is a BOSS BLOCK**: the boss has 50% more health and hits harder. A red banner tells you what the boss does, and a health bar shows at the top while it's alive.
+
+| Area | Boss | What it does |
+|---|---|---|
+| Westside | **Big Duke** | Slams the ground (hurts nearby turrets) and calls runners |
+| Downtown | **Drive-By Van** | Shoots at 2 turrets as it rolls by |
+| The Yards | **Tow King** | Hooks a turret off the road. On the boss block it rips it off for good |
+| Eastside | **Ice Cold** | Freezes every turret near the road |
+| Little Italy | **The Don** | Bodyguards walk with him and he takes 70% less damage while they're alive. Kill the guards first |
+| The Projects | **Brutus** | Pounces forward and crushes turrets; his roar speeds up the crew |
+| Chop Shop | **Monster Truck** | Stomps turrets near the road |
+| Boardwalk | **Savage** | Fires rockets at 3 turrets anywhere and gets faster at half health |
+
+Minigun Mike (the early boss) sprays the closest turret.
+
+**When a turret gets wrecked, you get half of what you spent on it back** so you can rebuild.
+
 ## Enemies
 
 **Hood crew:** Runner, Bat guy, Pit bull, Shotgun, Thug, BMX, Motorbike, Car.
