@@ -70,13 +70,15 @@ function profilePop(s,done){const m=s.add.container(W/2,H/2).setDepth(9900);cons
  m.add(s.add.rectangle(0,0,W,H,0x000000,.7).setInteractive());m.add(pnlS(s,460,720));
  m.add(T(s,0,-326,'PROFILE',30,'#ffd34d'));const xb=button(s,194,-326,34,30,'red','X',close,15);m.add(xb);
  const P=plv(),Q=st();
- m.add(avImg(s,-146,-246,100));m.add(lvBadge(s,-110,-208,36,P.l));
+ const big=avImg(s,-146,-246,100);m.add(big);m.add(lvBadge(s,-110,-208,36,P.l));
  const nm=T(s,-82,-272,S.name||'PLAYER',26,'#fff',{ox:0});m.add(nm);
- const ed=s.add.image(Math.min(-82+nm.width+22,186),-272,'pf_edit');ed.setScale(26/ed.height);ed._bs=ed.scale;press(s,ed,()=>askName(()=>{m.destroy();profilePop(s,done)}));m.add(ed);
+ const ed=s.add.image(Math.min(-82+nm.width+22,186),-272,'pf_edit');ed.setScale(26/ed.height);ed._bs=ed.scale;press(s,ed,()=>askName(()=>{nm.setText(S.name);ed.x=Math.min(-82+nm.width+22,186)}));m.add(ed);
  m.add(T(s,-82,-240,'LEVEL '+P.l,18,'#8fe8ff',{ox:0}));m.add(xpBar(s,48,-212,260,18,P.x/P.n));m.add(T(s,48,-212,P.x+' / '+P.n+' XP',12,'#fff'));
  m.add(T(s,0,-170,'PICK YOUR PICTURE',15,'#cfd6e0'));
  const av=AVATARS.filter(k=>s.textures.exists(k));const gap=56,per=6;
- av.forEach((k,i)=>{const rowN=Math.min(per,av.length-Math.floor(i/per)*per),x=(i%per-(rowN-1)/2)*gap,y=-130+Math.floor(i/per)*54,on=(S.av||'hb_og')===k;if(on){const r=s.add.circle(x,y,26,0x000000,0).setStrokeStyle(4,0x7dff8f);m.add(r)}const im=avImg(s,x,y,46,k);if(!on)im.setAlpha(.75);im._bs=im.scale;press(s,im,()=>{S.av=k;save();m.destroy();profilePop(s,done)});m.add(im)});
+ const ring=s.add.circle(0,0,26,0x000000,0).setStrokeStyle(4,0x7dff8f);m.add(ring);const ims=[];
+ av.forEach((k,i)=>{const rowN=Math.min(per,av.length-Math.floor(i/per)*per),x=(i%per-(rowN-1)/2)*gap,y=-130+Math.floor(i/per)*54,on=(S.av||'hb_og')===k;if(on)ring.setPosition(x,y);const im=avImg(s,x,y,46,k);if(!on)im.setAlpha(.75);im._bs=im.scale;ims.push(im);
+  press(s,im,()=>{if(S.av===k)return;S.av=k;save();ims.forEach(o=>o.setAlpha(.75));im.setAlpha(1);ring.setPosition(x,y);big.setTexture(k);big.setScale(100/Math.max(big.width,big.height))});m.add(im)});
  const rows=[['BLOCKS TAKEN',S.stars.filter(Boolean).length,'pf_flag',0x4fc3ff],['3-STAR BLOCKS',S.stars.filter(x=>x>=3).length,'pf_star',0xffd34d],['GAMES PLAYED',Q.games,'pf_stats',0x7dff8f],['WINS',Q.wins,'pf_medal',0xffb43c],['ENEMIES DOWN',Q.kills,'e_runner',0xff6b6b],['BOSSES DOWN',Q.bosses,'e_boss',0xc77dff],['RIDES WRECKED',Q.veh,'v_purple',0xff8a3c],['TURRETS BUILT',Q.built,'t_watch',0x8fe8ff],['WAVES SURVIVED',Q.waves,'pf_skull',0xff5a5a],['CASH EARNED','$'+fmtS(Q.earned),'ic_cash',0x7dff8f]];
  const sg=s.add.graphics();m.add(sg);m.add(T(s,0,40,'STATS',18,'#ffd34d'));
  rows.forEach(([a,b,ic,col],i)=>{const cx=i%2?100:-100,cy=80+Math.floor(i/2)*48,hx='#'+col.toString(16).padStart(6,'0');

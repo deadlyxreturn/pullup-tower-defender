@@ -1,6 +1,7 @@
 # Change log
 
 ## Dec 8, 2026 (late night) · v1.5
+- Picking a profile picture now swaps it instantly (no flicker).
 - 6 more profile pictures (white, Mexican, a white lady and more): 16 total.
 - Profile stats redone as colored cards with icons.
 - Name box now sits centered on the game (also on wide screens) and uses the game's gold panel and green button art.
