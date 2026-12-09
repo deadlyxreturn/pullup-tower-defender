@@ -1,5 +1,13 @@
 # Change log
 
+## Dec 9, 2026 · v1.6
+- **New bottom bar:** PLAY, TURRETS, CREW, SHOP and ONLINE (coming soon, shows your player tag and what's coming).
+- **Every walking enemy redrawn** in the gritty 3D style with real 4-frame walk cycles (24 enemies), mostly Black crew in purple.
+- **Turret skins:** Gold, Ice, Neon and Blackout for every turret, bought with gems.
+- **Music:** a background beat with its own MUSIC toggle.
+- **Low Graphics** setting for older phones.
+- Settings panel fits the new toggles; pause-menu sound also mutes the music.
+
 ## Dec 8, 2026 (late night) · v1.5
 - All pop-ups now use the slim style with every button inside the box: Settings, Daily Jobs, Pause, Leave Block, New Unlock, New Enemy, and the win/lose screen.
 - Leave Block pop-up no longer gets stuck small with a half-dark background.

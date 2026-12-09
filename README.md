@@ -10,6 +10,10 @@ Works in any phone or desktop browser. Progress saves in the browser on that dev
 
 ---
 
+## Bottom bar
+
+**PLAY** (the Turf map: Normal, Hard and Challenges), **TURRETS** (upgrades and skins), **CREW** (heroes and perks), **SHOP**, and **ONLINE** (coming soon: leaderboards, gangs, friends by player tag, block wars). The big **PULL UP!** button on Home starts your next block.
+
 ## How the game plays
 
 - Enemies walk or drive down the road toward your **HQ**. Don't let them reach it.
@@ -158,7 +162,7 @@ Bosses talk when they roll in. From block 15 on they come back once with a **2nd
 
 - **Daily Rewards** (calendar): a 7-day login streak that pops up once a day. Day 1 $300, Day 2 5 gems, Day 3 2 power-ups, Day 4 $800, Day 5 10 gems, Day 6 2 backups + 10 energy, Day 7 a gold chest + 25 gems. Miss a day and it starts over.
 - **Daily Spin** (wheel): one free spin a day, extra spins for 10 gems. Prizes: cash, gems, an airstrike, energy, a backup, or a 30-gem jackpot.
-- **Settings** (gear, top right): sound, vibration, damage numbers, start at 2x speed, replay story, reset game.
+- **Settings** (gear, top right): sound, music, vibration, damage numbers, start at 2x speed, **Low Graphics** (sharper effects off and lighter rendering for older phones), replay story, reset game.
 
 ## Boss Rush (daily)
 
@@ -166,6 +170,14 @@ Unlocks after 10 blocks. Tap the **trophy on the Home screen** (costs 10 energy)
 - 10 waves, and every wave has a boss. The Mob Limo shows up in the last wave.
 - The map changes every day.
 - First clear each day: **+40 gems and +$1,500**. Your best wave is saved and shown on Home.
+
+## Turret skins
+
+On the TURRETS screen, tap **SKINS** on any unlocked turret: Gold (40 gems), Ice (60), Neon (90) or Blackout (120). The skin shows in every fight with a glow under the turret.
+
+## Music
+
+A built-in hood beat plays in the background (made live in the browser, no music files). Turn it off in Settings → MUSIC.
 
 ## Rewards and extras
 
@@ -200,7 +212,8 @@ manifest.json, icon-*.png ← home-screen app icon + settings
 | `hr_` / `hb_` | Hero sprites / hero badges |
 | `av_` | Extra profile pictures |
 | `pf_` | Profile, trophy, enemy book and hard mode icons |
-| `*_0` … `*_3` | Animation frames (walk / run cycles), e.g. `e_flame_0`–`e_flame_3`. Any enemy with `fr:4` in its data plays these frames |
+| `*_0` … `*_3` | Animation frames (walk / run cycles), e.g. `e_runner_0`–`e_runner_3`. Every walking enemy has 4 frames; any enemy with `fr:4` in its data plays them |
+| `nb_` | Bottom bar buttons (labels are drawn by the game) |
 | `el_` | Element style icons, bullets (`el_b…`) and hits (`el_x…`) |
 | `pu_` | Power-up icons |
 | `r_` | Rewards (chests, clipboard, trophy, gems) |
