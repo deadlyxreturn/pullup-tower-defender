@@ -80,11 +80,11 @@ function profilePop(s,done){const m=s.add.container(W/2,H/2).setDepth(9900);cons
  av.forEach((k,i)=>{const rowN=Math.min(per,av.length-Math.floor(i/per)*per),x=(i%per-(rowN-1)/2)*gap,y=-130+Math.floor(i/per)*54,on=(S.av||'hb_og')===k;if(on)ring.setPosition(x,y);const im=avImg(s,x,y,46,k);if(!on)im.setAlpha(.75);im._bs=im.scale;ims.push(im);
   press(s,im,()=>{if(S.av===k)return;S.av=k;save();ims.forEach(o=>o.setAlpha(.75));im.setAlpha(1);ring.setPosition(x,y);big.setTexture(k);big.setScale(100/Math.max(big.width,big.height))});m.add(im)});
  const rows=[['BLOCKS TAKEN',S.stars.filter(Boolean).length,'pf_flag',0x4fc3ff],['3-STAR BLOCKS',S.stars.filter(x=>x>=3).length,'pf_star',0xffd34d],['GAMES PLAYED',Q.games,'pf_stats',0x7dff8f],['WINS',Q.wins,'pf_medal',0xffb43c],['ENEMIES DOWN',Q.kills,'e_runner',0xff6b6b],['BOSSES DOWN',Q.bosses,'e_boss',0xc77dff],['RIDES WRECKED',Q.veh,'v_purple',0xff8a3c],['TURRETS BUILT',Q.built,'t_watch',0x8fe8ff],['WAVES SURVIVED',Q.waves,'pf_skull',0xff5a5a],['CASH EARNED','$'+fmtS(Q.earned),'ic_cash',0x7dff8f]];
- const sg=s.add.graphics();m.add(sg);m.add(T(s,0,40,'STATS',18,'#ffd34d'));
- rows.forEach(([a,b,ic,col],i)=>{const cx=i%2?100:-100,cy=80+Math.floor(i/2)*48,hx='#'+col.toString(16).padStart(6,'0');
+ const sg=s.add.graphics();m.add(sg);m.add(T(s,0,22,'STATS',18,'#ffd34d'));
+ rows.forEach(([a,b,ic,col],i)=>{const cx=i%2?100:-100,cy=60+Math.floor(i/2)*48,hx='#'+col.toString(16).padStart(6,'0');
   sg.fillStyle(0x0b0f1c,.85);sg.fillRoundedRect(cx-96,cy-21,192,42,11);sg.fillStyle(col,.16);sg.fillRoundedRect(cx-96,cy-21,46,42,{tl:11,bl:11,tr:0,br:0});sg.lineStyle(2,col,.55);sg.strokeRoundedRect(cx-96,cy-21,192,42,11);
   m.add(fitIcon(s,cx-73,cy,ic,32));m.add(T(s,cx-42,cy-9,a,10,'#9fb3cc',{ox:0}));m.add(T(s,cx-42,cy+9,String(b),18,hx,{ox:0}))});
- m.add(button(s,0,330,170,40,'gray','CLOSE',close,16));m.setScale(.7);s.tweens.add({targets:m,scale:1,duration:260,ease:'Back.out'})}
+ m.add(button(s,0,304,170,40,'gray','CLOSE',close,16));m.setScale(.7);s.tweens.add({targets:m,scale:1,duration:260,ease:'Back.out'})}
 /* ---------- achievements ---------- */
 const ACH=[{k:'kills',n:'TAKEDOWNS',d:'Take down {g} enemies',g:[100,1000,10000],ic:'e_runner'},
  {k:'bosses',n:'BOSS HUNTER',d:'Take down {g} bosses',g:[1,10,50],ic:'e_boss'},
